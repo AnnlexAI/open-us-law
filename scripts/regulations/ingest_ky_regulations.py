@@ -3,7 +3,6 @@
 
 OFFICIAL SOURCE ONLY: apps.legislature.ky.gov (the same domain the Kentucky
 constitution scraper uses, so it is the US proxy-US-proxy accessible). No commercial aggregators.
-ZenRows, or other aggregators.
 
 There is NO bulk/structured (XML) feed. KAR is served as HTML, with per-section
 authenticated PDF (.pdf) and Word (.docx) downloads. We scrape the HTML, which

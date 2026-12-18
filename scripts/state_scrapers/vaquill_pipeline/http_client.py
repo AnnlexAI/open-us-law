@@ -3,8 +3,6 @@
 Adopted instead of reinvented:
     - Residential proxy with country geo-targeting (sticky sessions
       via sid). Set DATAIMPULSE_USERNAME / DATAIMPULSE_PASSWORD.
-    - a scraping service fallback for sites known to challenge bots
-      (Cloudflare, Akamai). Set SCRAPER_SERVICE_API_KEY.
     - One honest User-Agent (ANNLEX_USER_AGENT, see scripts/annlex_identity.py),
       no rotation and no browser client-hint headers (Annlex fork).
     - Cloudflare challenge detection + retry with a fresh session.
@@ -195,8 +193,7 @@ def _datacenter_proxies(country_code: str) -> Optional[Dict[str, str]]:
     Measured the same day against the sources that reject the box directly: 8 of 9
     became reachable through a US datacenter exit (Chicago), 0 of 9 direct. These
     are country filters, not bot-walls, so a datacenter IP in the US satisfies them.
-    The genuine bot-walls (NV, NH, LA, OK) are handled by the
-    scraping-service path below, not by any proxy.
+    The genuine bot-walls (NV, NH, LA, OK) are not handled in this fork.
 
     Only honours country_code="us"; the plan is US-only.
     """
@@ -276,7 +273,7 @@ def _proxy_for(country_code: str = "us", session_id: Optional[str] = None) -> Op
 
 
 # ---------------------------------------------------------------------------
-# Sites that need the scraping-service fallback (a scraping service)
+# Hosts that go to the proxy on the first attempt (when the proxy is enabled)
 # ---------------------------------------------------------------------------
 
 _HARD_SITE_HINTS = (
@@ -288,7 +285,7 @@ _HARD_SITE_HINTS = (
     "code.wvlegislature.gov",
     "wvlegislature.gov",
     # NH RSA is behind FortiWeb Cloud WAF (Azure); drops all non-browser HTTP
-    # connections from non-US IPs. Needs a scraping service or a US exit proxy.
+    # connections from non-US IPs. Needs a US exit proxy.
     "gencourt.state.nh.us",
     # NE Legislature TCP-times out from non-US IPs. Needs US residential proxy.
     "nebraskalegislature.gov",
@@ -302,29 +299,28 @@ _HARD_SITE_HINTS = (
     # versioned static HTML content files are accessible once routing is US-based.
     "le.utah.gov",
     # RI Legislature webserver TCP-times-out from non-US IPs (IP firewall at
-    # the state network level). Route through a US residential proxy or the scraping service.
+    # the state network level). Route through a US residential proxy.
     "webserver.rilin.state.ri.us",
     "rilegislature.gov",
     "www.rilegislature.gov",
     # MO Revisor of Statutes TCP-times-out from non-US IPs (state firewall
     # geo-block). HTTPS 443 drops all packets; HTTP 80 returns 403. Must be
-    # fetched through a scraping service (SCRAPER_SERVICE_API_KEY) or a US residential proxy.
+    # fetched through a US residential proxy.
     "revisor.mo.gov",
     "www.revisor.mo.gov",
     # MI Legislature TCP-times-out from non-US IPs (state network geo-block).
     # The ASP.NET objectname-based URLs are session-free once proxied through
-    # a scraping service (SCRAPER_SERVICE_API_KEY) or a US residential proxy.
+    # a US residential proxy.
     "legislature.mi.gov",
     "www.legislature.mi.gov",
     # MA General Court (malegislature.gov) TCP-times-out from non-US IPs
     # (Massachusetts state firewall geo-block). HTTPS 443 drops all packets
-    # to international egress. Must be fetched through the scraping service
-    # (SCRAPER_SERVICE_API_KEY) or a US residential proxy.
+    # to international egress. Must be fetched through a US residential proxy.
     "malegislature.gov",
     "www.malegislature.gov",
     # OH Revised Code TCP-times-out from non-US IPs (state firewall geo-block).
     # HTTPS 443 drops packets to international egress. Must be fetched through
-    # a US residential proxy or the scraping service. Verified 2026-05-12.
+    # a US residential proxy. Verified 2026-05-12.
     "codes.ohio.gov",
 )
 
@@ -367,11 +363,9 @@ def fetch_html(
     Each attempt:
       1) direct (no proxy) — for most sites this succeeds
       2) on TCP/connection failure: retry with residential proxy
-      3) on persistent failure: try the scraping service scraper-service if configured
 
     Raises ``requests.HTTPError`` if all retries fail.
     """
-    scraper_key = os.environ.get("SCRAPER_SERVICE_API_KEY")
     last_exc: Optional[BaseException] = None
 
     for attempt in range(1, max_retries + 1):
@@ -383,24 +377,6 @@ def fetch_html(
             use_proxy
             and (attempt > 1 or is_hard)  # 1st attempt: direct unless known-hard site
         )
-
-        # 1a) Hard sites: route through the scraping service if a key is configured
-        if scraper_key and is_hard and attempt >= 2:
-            bypass = (
-                "https://api.zenrows.com/v1/?apikey=" + urllib.parse.quote(scraper_key)
-                + "&url=" + urllib.parse.quote(url, safe="")
-                + "&premium_proxy=true"
-                + f"&proxy_country={country_code}"
-            )
-            _log.info("fetch_via_scraper_service", url=url, attempt=attempt)
-            try:
-                resp = requests.get(bypass, timeout=60)
-                if resp.status_code == 200:
-                    return resp.text
-                _log.warning("scraper_service_status", url=url, status=resp.status_code, body_head=resp.text[:200])
-            except Exception as e:  # noqa: BLE001
-                _log.warning("scraper_service_error", url=url, error=str(e))
-                last_exc = e
 
         # 2) Standard request with the Annlex UA + (optional) residential proxy.
         profile = _random_profile()

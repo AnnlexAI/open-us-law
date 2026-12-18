@@ -6,7 +6,7 @@ Previous source now returns HTTP 403 for all
 chapter index pages, so it has been retired. malegislature.gov is the official
 publisher; it geo-blocks non-US IPs at the network firewall (TCP timeout on
 :443), so the hostname is registered in
-``vaquill_pipeline.http_client._HARD_SITE_HINTS`` to force ZenRows / US
+``vaquill_pipeline.http_client._HARD_SITE_HINTS`` to force US
 residential proxy routing on the scraper VM.
 
 Hierarchy scraped (MGL): Part -> Title -> Chapter -> Section.

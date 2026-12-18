@@ -27,7 +27,6 @@ uses article-based 3-digit numbers (401, 803); TRAP uses integers + decimals
 
 Dependencies (pymupdf is already on the scraper image):
   - pymupdf/fitz  (PDF text extraction; leak-free, unlike pdfplumber)
-  - curl_cffi     (optional; only to resolve fresh index URLs. Seeds work without it)
 
 Output: state_tx_court_rules.jsonl (embed with lib/embed_and_upsert.py).
 """
@@ -155,22 +154,12 @@ def resolve_pdf_urls() -> dict[str, str]:
     resolved: dict[str, str] = {s: m["seed"] for s, m in RULE_SETS.items() if m["seed"]}
     html = None
     try:
-        from curl_cffi import requests as cf_requests  # type: ignore
-
-        r = cf_requests.get(TX_INDEX, impersonate="chrome", proxies=_proxies(),
-                            timeout=45, allow_redirects=True)
+        r = requests.get(TX_INDEX, headers={"User-Agent": UA}, proxies=_proxies(),
+                         timeout=45, allow_redirects=True)
         if r.status_code == 200:
             html = r.text
     except Exception:
         pass
-    if html is None:
-        try:
-            r = requests.get(TX_INDEX, headers={"User-Agent": UA}, proxies=_proxies(),
-                             timeout=45, allow_redirects=True)
-            if r.status_code == 200:
-                html = r.text
-        except Exception:
-            pass
     if not html:
         print("[TX] index unresolved; using pinned seed URLs", flush=True)
         return resolved

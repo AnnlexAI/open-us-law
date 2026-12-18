@@ -9,12 +9,12 @@ Source
 ------
 The Florida Bar publishes the official consolidated Rules of Court as ONE
 text-layered PDF per chapter, indexed at https://www.floridabar.org/rules/ctproc/.
-The index HTML is bot-walled (403 to a plain fetch; a real browser / curl_cffi
-chrome impersonation clears it), but the chapter PDFs themselves are served
-open (HTTP 200, no wall) from www-media.floridabar.org and the judiciary mirror
-flcourts-media.flcourts.gov. So we resolve the current dated PDF URLs from the
-index once (curl_cffi + US proxy), falling back to the pinned seed URLs below,
-then download + parse each PDF directly.
+The index HTML is bot-walled (403 to a plain fetch), but the chapter PDFs
+themselves are served open (HTTP 200, no wall) from www-media.floridabar.org and
+the judiciary mirror flcourts-media.flcourts.gov. Upstream resolved fresh PDF
+URLs from the index with browser impersonation; this fork does not, so it uses
+the pinned seed URLs below and downloads + parses each PDF directly. When a seed
+goes stale, update it by hand.
 
 The Florida Evidence Code is Chapter 90 of the Florida STATUTES, not a court
 rule; it is ingested by the statutes pipeline, not here.
@@ -26,7 +26,6 @@ front-matter repeats the numbers, so we start each chapter at the first RULE
 
 Dependencies (pymupdf is already on the scraper image):
   - pymupdf/fitz  (PDF text extraction; leak-free, unlike pdfplumber)
-  - curl_cffi     (only to resolve fresh index URLs; seeds work without it)
 
 Two phases: resolve+download all chapter PDFs, then parse+chunk all rules.
 Output: state_fl_court_rules.jsonl (embed with lib/embed_and_upsert.py).
@@ -54,7 +53,6 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = Path(os.environ.get("OUT_DIR", "./data"))
 OUT = DATA_DIR / "state_fl_court_rules.jsonl"
 
-FL_INDEX = "https://www.floridabar.org/rules/ctproc/"
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
 from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
 
@@ -175,45 +173,11 @@ def _safe(s: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Index resolution (curl_cffi clears the Bar bot-wall; seeds are the fallback)
+# PDF URLs: pinned seeds only (the index is bot-walled; no impersonation here)
 # ---------------------------------------------------------------------------
 def resolve_pdf_urls() -> dict[str, str]:
-    """Return slug -> current PDF URL, resolved from the ctproc index when
-    possible, else the pinned seed."""
-    resolved: dict[str, str] = {s: m["seed"] for s, m in RULE_SETS.items() if m["seed"]}
-    try:
-        from curl_cffi import requests as cf_requests  # type: ignore
-    except Exception:
-        print("[FL] curl_cffi unavailable; using pinned seed URLs only", flush=True)
-        return resolved
-    try:
-        r = cf_requests.get(FL_INDEX, impersonate="chrome", proxies=_proxies(),
-                            timeout=45, allow_redirects=True)
-        if r.status_code != 200:
-            print(f"[FL] index status {r.status_code}; using seeds", flush=True)
-            return resolved
-        hrefs = re.findall(r'href="([^"]+\.pdf)"', r.text, re.I)
-        # Map each chapter's PDF by matching the rule-set name keywords. The ADR
-        # sets (mediators/interpreters/parenting) are not linked on the ctproc
-        # index as chapter PDFs, so they keep their pinned flcourts-media seed.
-        kw_map = {
-            "civil": "civil", "genprac": "judicial-admin", "criminal": "criminal",
-            "svp": "sexually-violent", "probate": "probate", "traffic": "traffic",
-            "smallclaims": "small-claims", "juvenile": "juvenile",
-            "appellate": "appellate", "family": "family",
-        }
-        for slug, meta in RULE_SETS.items():
-            kw = kw_map.get(slug)
-            if not kw:
-                continue
-            for h in hrefs:
-                if kw.replace("-", "") in h.lower().replace("-", ""):
-                    resolved[slug] = h if h.startswith("http") else urllib.parse.urljoin(FL_INDEX, h)
-                    break
-        print(f"[FL] resolved {len(resolved)} PDF URLs from index", flush=True)
-    except Exception as e:
-        print(f"[FL] index resolution failed ({e}); using seeds", flush=True)
-    return resolved
+    """Return slug -> PDF URL from the pinned seeds."""
+    return {s: m["seed"] for s, m in RULE_SETS.items() if m["seed"]}
 
 
 def download_pdf(url: str) -> bytes | None:
