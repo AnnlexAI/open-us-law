@@ -35,9 +35,6 @@ from pathlib import Path
 from typing import Optional
 
 import requests
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # ---------------------------------------------------------------------------
 # Path bootstrap
@@ -147,7 +144,6 @@ def _api_get(path: str, max_retries: int = 4) -> dict:
                 headers=headers,
                 proxies=_get_proxies(),
                 timeout=45,
-                verify=False,
             )
             if resp.status_code == 200:
                 return resp.json()

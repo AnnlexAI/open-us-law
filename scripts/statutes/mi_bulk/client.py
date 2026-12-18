@@ -16,12 +16,9 @@ Two site quirks force a dedicated client rather than the shared
      form that geo-locks exits to the US.
   2. **Incomplete TLS chain.** The server presents its leaf certificate without
      the intermediate CA, so standard verification fails with
-     "unable to get local issuer certificate". This is a server-side
-     misconfiguration on Michigan's end, not a MITM: the content is public
-     statute text served over a residential CONNECT tunnel, and every section's
-     text is content-hashed into its point_id downstream, so we disable
-     certificate verification for this host only. urllib3's InsecureRequest
-     warning is silenced to keep the ingest log readable.
+     "unable to get local issuer certificate". Upstream disabled certificate
+     verification here; this fork keeps it on, so fetches fail loudly until a
+     per-state decision is made.
 
 This client does NOT upload responses to R2 (the cleaned section text is uploaded
 to R2 by ``node_to_chunks``  in the chunk phase); keeping fetch
@@ -36,10 +33,7 @@ import re
 import time
 
 import requests
-import urllib3
 from vaquill_pipeline import http_client
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 SITE = "https://www.legislature.mi.gov"
 MCL_DIR = f"{SITE}/documents/mcl/"
@@ -93,7 +87,6 @@ def _get_bytes(url: str, *, retries: int = 5, timeout: float = 90.0) -> bytes:
                 proxies=proxies,
                 timeout=timeout,
                 allow_redirects=True,
-                verify=False,
             )
             if resp.status_code == 200 and resp.content.strip():
                 return resp.content

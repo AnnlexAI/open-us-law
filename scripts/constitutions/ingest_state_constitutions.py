@@ -5990,6 +5990,8 @@ def scrape_ny(r2) -> list[Section]:
 # via `_fetch_text_no_verify` rather than dropping the whole state -- scoped
 # to this single call, not a change to `fetch_text`'s behavior for any other
 # state.
+# Annlex fork: verification is back ON here (the name is upstream's), so VT
+# fails loudly until a per-state decision is made.
 #
 # The fetched page repeats a site-nav footer ("The Vermont General
 # Assembly\nMontpelier, Vermont\nStatutes\n...") after the real document
@@ -6007,23 +6009,18 @@ _VT_FOOTER_RE = re.compile(r"\nThe Vermont General Assembly\n.*", re.DOTALL)
 
 
 def _fetch_text_no_verify(url: str, retries: int = 3) -> str:
-    import warnings
-
     proxies = _us_proxies()
     headers = {"User-Agent": _MOZ_UA}
     last = None
     for attempt in range(retries):
         try:
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                r = SESSION.get(
-                    url,
-                    timeout=45,
-                    allow_redirects=True,
-                    proxies=proxies,
-                    headers=headers,
-                    verify=False,
-                )
+            r = SESSION.get(
+                url,
+                timeout=45,
+                allow_redirects=True,
+                proxies=proxies,
+                headers=headers,
+            )
             r.raise_for_status()
             return r.text
         except Exception as e:

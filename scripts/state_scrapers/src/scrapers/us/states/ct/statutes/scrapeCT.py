@@ -5,9 +5,9 @@ Hierarchy: us/ct/statutes/title=N/chapter=M/section=S
 Citation: Conn. Gen. Stat. § <SECTION>  (e.g., "Conn. Gen. Stat. § 1-1")
 
 Notes:
-- cga.ct.gov uses a TLS certificate that fails proxy MITM verification.
-  All requests go through the US-rotate proxy with verify=False
-  (InsecureRequestWarning suppressed via urllib3).
+- Upstream reported cga.ct.gov's TLS certificate failing verification through
+  its proxy and disabled verification. This fork keeps verification on, so a
+  certificate failure stops the run.
 - All sections on a chapter page are inline anchors, not separate URLs.
   We walk siblings from each anchor's parent <p> until the next section
   anchor or the nav_tbl table.
@@ -24,11 +24,7 @@ from pathlib import Path
 from typing import Optional
 
 import requests
-import urllib3
 from bs4 import BeautifulSoup, NavigableString, Tag
-
-# Suppress the InsecureRequestWarning from urllib3 for the MITM proxy.
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 current_file = Path(__file__).resolve()
 src_directory = current_file.parent
@@ -53,7 +49,7 @@ RESERVED_KEYWORDS = ("(REPEALED)", "(EXPIRED)", "(RESERVED)", "(RENUMBERED)", "(
 
 
 # ---------------------------------------------------------------------------
-# HTTP helpers (verify=False required for the US proxy MITM + cga.ct.gov cert)
+# HTTP helpers
 # ---------------------------------------------------------------------------
 
 sys.path.append(str(Path(__file__).resolve().parents[7]))  # scripts/, for annlex_identity
@@ -75,7 +71,7 @@ def _proxies() -> Optional[dict[str, str]]:
 
 
 def _get_soup(url: str, max_retries: int = 4) -> BeautifulSoup:
-    """Fetch URL and return BeautifulSoup. Uses proxy with verify=False.
+    """Fetch URL and return BeautifulSoup. Uses the proxy when enabled.
 
     Retries on transient network errors (ChunkedEncodingError, IncompleteRead,
     ConnectionError) which occasionally occur with the rotating US proxy
@@ -91,7 +87,6 @@ def _get_soup(url: str, max_retries: int = 4) -> BeautifulSoup:
                 url,
                 headers={"User-Agent": _UA, "Accept-Language": "en-US,en;q=0.9"},
                 proxies=proxies,
-                verify=False,
                 timeout=45,
                 allow_redirects=True,
                 stream=False,

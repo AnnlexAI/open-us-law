@@ -97,7 +97,7 @@ def ca_bundle() -> str:
     cert from the leaf's AIA extension; requests/urllib do not.
 
     Completing the chain keeps verification ON. The alternative people reach for -
-    verify=False - would disable certificate checking for a source we ingest as
+    turning verification off - would disable certificate checking for a source we ingest as
     primary law, which is not a trade worth making to save one file.
 
     Built once into a temp file and reused. Falls back to plain certifi if the
