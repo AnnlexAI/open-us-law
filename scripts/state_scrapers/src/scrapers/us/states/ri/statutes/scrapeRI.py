@@ -140,7 +140,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
 
     Each title is independent of every other title, so we hand them to a
     ThreadPoolExecutor. Concurrency is set by env ``VAQUILL_TITLE_WORKERS``
-    (default 8). Resume: titles previously completed are persisted in
+    (default 2). Resume: titles previously completed are persisted in
     ``state_ri_titles_done.txt`` and skipped on re-runs. Set env
     ``VAQUILL_FORCE_RESCRAPE=1`` to override and re-scrape.
     """
@@ -200,7 +200,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (title_node.number, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeRI] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, item) for item in work):

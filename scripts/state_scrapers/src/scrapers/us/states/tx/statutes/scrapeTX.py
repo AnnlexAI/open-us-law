@@ -15,7 +15,7 @@ Strategy (HTTP + bs4 only, no Selenium):
 5. Build Node objects (structure: code, chapter; content: section) and insert each.
 
 Parallelism: codes run in parallel via ThreadPoolExecutor; concurrency is
-controlled by env var ``VAQUILL_TITLE_WORKERS`` (default 8). Code-level
+controlled by env var ``VAQUILL_TITLE_WORKERS`` (default 2). Code-level
 resume is persisted in ``state_tx_titles_done.txt`` so a crashed/interrupted
 run skips codes that have already completed (set ``VAQUILL_FORCE_RESCRAPE=1``
 to override).
@@ -538,7 +538,7 @@ def main():
     Each code is fully independent (separate code-node subtree, separate API
     chapter list, separate static HTML files), so we hand them to a
     ThreadPoolExecutor. Concurrency is controlled by ``VAQUILL_TITLE_WORKERS``
-    (default 8). The HTTP layer (vaquill_pipeline.http_client) uses a shared
+    (default 2). The HTTP layer (vaquill_pipeline.http_client) uses a shared
     keep-alive connection pool so parallel requests don't open new sockets.
 
     Resume: completed codes are persisted in ``state_tx_titles_done.txt`` and
@@ -565,7 +565,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             return (code, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeTX] running {len(work)} codes with {workers} parallel workers",
         flush=True,

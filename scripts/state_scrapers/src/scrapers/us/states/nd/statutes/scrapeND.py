@@ -137,7 +137,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
     Titles are independent. We collect work first (small, sequential parse)
     then dispatch to a ThreadPoolExecutor. Resume: titles already in
     ``state_nd_titles_done.txt`` are skipped (set ``VAQUILL_FORCE_RESCRAPE=1``
-    to override). Concurrency via ``VAQUILL_TITLE_WORKERS`` (default 8).
+    to override). Concurrency via ``VAQUILL_TITLE_WORKERS`` (default 2).
     """
     import os
     from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -214,7 +214,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (num, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeND] running {len(work)} titles with {workers} parallel workers",
         flush=True,

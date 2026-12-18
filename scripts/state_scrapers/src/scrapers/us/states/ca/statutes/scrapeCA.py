@@ -120,7 +120,7 @@ def scrape(corpus_node: Node):
     """Walk all 29 California codes in parallel.
 
     Each code is independent. ThreadPoolExecutor concurrency is set via
-    ``VAQUILL_TITLE_WORKERS`` (default 8). Resume: codes previously completed
+    ``VAQUILL_TITLE_WORKERS`` (default 2). Resume: codes previously completed
     are persisted in ``state_ca_titles_done.txt`` and skipped on re-runs.
     Set ``VAQUILL_FORCE_RESCRAPE=1`` to override.
     """
@@ -164,7 +164,7 @@ def scrape(corpus_node: Node):
         except Exception as e:
             return (code, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeCA] running {len(work)} codes with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_code, item) for item in work):

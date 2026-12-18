@@ -22,7 +22,7 @@ Note on hierarchy:
 
 Performance:
     Titles are independent of each other, so we dispatch one worker per title
-    via ThreadPoolExecutor (VAQUILL_TITLE_WORKERS env, default 6). A title-
+    via ThreadPoolExecutor (VAQUILL_TITLE_WORKERS env, default 2). A title-
     level resume file (state_ok_titles_done.txt) lets reruns skip completed
     titles.
 """
@@ -138,7 +138,7 @@ def main() -> None:
             continue
         work.append((title_node, pdf_url))
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "6"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeOK] running {len(work)} titles with {workers} parallel workers",
         flush=True,

@@ -54,7 +54,7 @@ Vaquill integration:
 * vaquill_pipeline.patch.install() for JsonlSink in insert_node.
 * Title-level resume via state_ma_units_done.txt
   (VAQUILL_FORCE_RESCRAPE=1 overrides).
-* Title-level ThreadPoolExecutor (VAQUILL_TITLE_WORKERS, default 8).
+* Title-level ThreadPoolExecutor (VAQUILL_TITLE_WORKERS, default 2).
 
 No Selenium. Pure HTTP + BeautifulSoup via get_url_as_soup (proxy + UA rotation).
 """
@@ -225,7 +225,7 @@ def _scrape_all_parts(corpus_node: Node) -> None:
 
     Hierarchy: Part > Title > Chapter > Section.
 
-    Title is the natural parallelism unit (VAQUILL_TITLE_WORKERS, default 8).
+    Title is the natural parallelism unit (VAQUILL_TITLE_WORKERS, default 2).
     """
     units_done = (
         set() if os.environ.get("VAQUILL_FORCE_RESCRAPE") else _load_units_done()
@@ -268,7 +268,7 @@ def _scrape_all_parts(corpus_node: Node) -> None:
                 continue
             work.append((title_node, part_id, title_id, code, unit_key))
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeMA] running {len(work)} title units with {workers} parallel workers",
         flush=True,

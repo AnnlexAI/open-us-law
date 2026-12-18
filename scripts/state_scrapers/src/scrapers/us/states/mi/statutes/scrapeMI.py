@@ -110,7 +110,7 @@ def _scrape_all_chapters(corpus_node: Node) -> None:
     Chapter is the outermost independent level: each chapter is a self-contained
     subtree (chapter page -> acts -> sections) that shares no state with its
     siblings, so chapters fan out to a ThreadPoolExecutor sized by
-    VAQUILL_TITLE_WORKERS (default 8, matching scrapeWA/scrapeAK). The crawl is
+    VAQUILL_TITLE_WORKERS (default 2, matching scrapeWA/scrapeAK). The crawl is
     latency-bound at one request per section, so the pool is the whole win here.
 
     NOTE: MI deliberately has no chapters_done resume file -- every run
@@ -163,7 +163,7 @@ def _scrape_all_chapters(corpus_node: Node) -> None:
         except Exception as exc:
             return (chapter_node.number, "fail", str(exc)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeMI] running {len(work)} chapters with {workers} parallel workers",
         flush=True,

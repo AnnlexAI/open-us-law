@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import os
 import random
+import threading
 import time
 import urllib.parse
 from pathlib import Path
@@ -50,7 +51,7 @@ def _get_session() -> requests.Session:
         # as large as the scraper's thread count.
         pool = max(
             int(os.environ.get("VAQUILL_HTTP_POOL", "20")),
-            int(os.environ.get("VAQUILL_TITLE_WORKERS", "8")),
+            int(os.environ.get("VAQUILL_TITLE_WORKERS", "2")),
         )
         adapter = requests.adapters.HTTPAdapter(
             pool_connections=pool,
@@ -66,6 +67,24 @@ def _get_session() -> requests.Session:
         if bundle:
             _SESSION.verify = bundle
     return _SESSION
+
+
+# Politeness (Annlex fork): at least ANNLEX_MIN_DELAY_SECONDS (default 1)
+# between requests to the same host, across all threads of the process.
+_MIN_DELAY = float(os.environ.get("ANNLEX_MIN_DELAY_SECONDS", "1"))
+_HOST_LOCK = threading.Lock()
+_HOST_NEXT: Dict[str, float] = {}
+
+
+def _wait_for_host(url: str) -> None:
+    """Sleep until this host's next free slot, and reserve the one after it."""
+    host = urllib.parse.urlsplit(str(url)).netloc.lower()
+    with _HOST_LOCK:
+        now = time.monotonic()
+        slot = max(now, _HOST_NEXT.get(host, 0.0))
+        _HOST_NEXT[host] = slot + _MIN_DELAY
+    if slot > now:
+        time.sleep(slot - now)
 
 
 # ---------------------------------------------------------------------------
@@ -396,6 +415,7 @@ def fetch_html(
             headers.update(extra_headers)
 
         try:
+            _wait_for_host(url)
             resp = _get_session().get(url, headers=headers, proxies=proxies, timeout=timeout, allow_redirects=True)
         except requests.exceptions.ProxyError as e:
             # Transient proxy hiccup — retry the next attempt with the proxy
@@ -487,6 +507,7 @@ def fetch_bytes(
             headers.update(extra_headers)
 
         try:
+            _wait_for_host(url)
             resp = _get_session().get(url, headers=headers, proxies=proxies, timeout=timeout, allow_redirects=True)
         except requests.exceptions.ProxyError as e:
             # Transient proxy hiccup — retry the next attempt with the proxy

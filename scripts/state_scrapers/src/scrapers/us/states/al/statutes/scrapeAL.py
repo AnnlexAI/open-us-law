@@ -28,7 +28,7 @@ The official ALISON site is a JS SPA backed by a public GraphQL endpoint
   3) Reserved sections are detectable from the title label (e.g. "Repealed").
 
 Resume + parallelism follow the DE/AK pattern: env VAQUILL_TITLE_WORKERS
-(default 8), title-level resume via state_al_titles_done.txt. The single
+(default 2), title-level resume via state_al_titles_done.txt. The single
 hierarchy fetch is shared across all worker threads.
 
 Citation: `Ala. Code § <displayId>` (e.g. Ala. Code § 1-1-1).
@@ -375,7 +375,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
         except Exception as exc:  # noqa: BLE001
             return (title_node.number, "fail", str(exc)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeAL] running {len(work)} titles with {workers} parallel workers",
         flush=True,

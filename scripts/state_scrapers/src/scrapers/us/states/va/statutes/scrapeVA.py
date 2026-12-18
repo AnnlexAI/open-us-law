@@ -59,7 +59,7 @@ def scrape_toc(node_parent: Node):
     is just link collection. Each title is then an independent subtree (title
     page -> structure/chapters -> sections) with no shared state, and the JSONL
     sink + counters in vaquill_pipeline.patch are lock-protected, so titles fan
-    out to a ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 8,
+    out to a ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 2,
     matching scrapeWA / scrapeAK). VA issues one request per section, so the
     crawl is latency-bound and this is where the time goes.
 
@@ -91,7 +91,7 @@ def scrape_toc(node_parent: Node):
         except Exception as exc:
             return (link, "fail", str(exc)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeVA] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, item) for item in work):

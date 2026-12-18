@@ -232,7 +232,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (t_node.number, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeCT] running {len(work)} titles with {workers} parallel workers",
         flush=True,

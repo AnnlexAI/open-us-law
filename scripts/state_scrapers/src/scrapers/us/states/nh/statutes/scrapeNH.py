@@ -118,7 +118,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
     """Fetch the master TOC and walk every title in parallel.
 
     Each title is independent. ThreadPoolExecutor with VAQUILL_TITLE_WORKERS
-    (default 8). Title-level resume via state_nh_titles_done.txt. Set
+    (default 2). Title-level resume via state_nh_titles_done.txt. Set
     VAQUILL_FORCE_RESCRAPE=1 to override.
     """
     titles_done = set() if os.environ.get("VAQUILL_FORCE_RESCRAPE") else _load_titles_done()
@@ -177,7 +177,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (tnode.number, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeNH] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, t) for t in work):

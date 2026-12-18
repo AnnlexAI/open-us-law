@@ -79,7 +79,7 @@ def _scrape_toc(corpus_node: Node) -> None:
     costs one fetch. Every chapter below it is an independent subtree (chapter
     page -> statute PDFs) with no shared state, and the JSONL sink + counters in
     vaquill_pipeline.patch are lock-protected, so chapters fan out to a
-    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 8, matching
+    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 2, matching
     scrapeWA / scrapeAK).
 
     Why chapter and not title: KRS titles are very unevenly sized, and a title
@@ -144,7 +144,7 @@ def _scrape_toc(corpus_node: Node) -> None:
         except Exception as exc:
             return (chapter_node.number, "fail", str(exc)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeKY] running {len(work)} chapters with {workers} parallel workers",
         flush=True,

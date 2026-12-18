@@ -285,7 +285,7 @@ def _scrape_toc(corpus_node: Node) -> None:
             continue
         work.append(chapter_node)
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeHI] running {len(work)} chapters with {workers} parallel workers", flush=True)
 
     def _do_chapter(chap: Node):

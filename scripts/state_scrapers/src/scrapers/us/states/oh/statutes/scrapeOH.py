@@ -13,7 +13,7 @@ Source: https://codes.ohio.gov/ohio-revised-code/
 Full scrape: walks every title from the live TOC at codes.ohio.gov.
 Title-level resume via ``state_oh_titles_done.txt`` in
 ``vaquill_pipeline.config.SETTINGS.chunks_dir``. Concurrency via
-``VAQUILL_TITLE_WORKERS`` (default 8). Force a full re-scrape with
+``VAQUILL_TITLE_WORKERS`` (default 2). Force a full re-scrape with
 ``VAQUILL_FORCE_RESCRAPE=1``.
 """
 from __future__ import annotations
@@ -86,7 +86,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
 
     Each title is independent (no shared state at the title level), so we
     hand them to a ThreadPoolExecutor. Concurrency: ``VAQUILL_TITLE_WORKERS``
-    (default 8). HTTP keep-alive + UA rotation comes from
+    (default 2). HTTP keep-alive + UA rotation comes from
     ``vaquill_pipeline.http_client`` via ``get_url_as_soup``.
 
     Resume: titles previously completed are persisted in
@@ -154,7 +154,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (str(title_node.number), "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeOH] discovered {len(seen)} titles, scraping {len(work)} "
         f"with {workers} parallel workers",

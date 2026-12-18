@@ -90,7 +90,7 @@ def scrape_all_chapters(corpus_node: Node) -> None:
 
     Chapter scrapes run in parallel via ThreadPoolExecutor. Each chapter is
     fully independent (HTTP + parse + insert). Concurrency controlled by env
-    var ``VAQUILL_CHAPTER_WORKERS`` (default 8). Resume support:
+    var ``VAQUILL_CHAPTER_WORKERS`` (default 2). Resume support:
     completed chapters persisted in ``state_wi_chapters_done.txt`` and
     skipped on re-runs. Set ``VAQUILL_FORCE_RESCRAPE=1`` to override.
     """
@@ -169,7 +169,7 @@ def scrape_all_chapters(corpus_node: Node) -> None:
     # silently does nothing here.
     workers = int(
         os.environ.get("VAQUILL_CHAPTER_WORKERS")
-        or os.environ.get("VAQUILL_TITLE_WORKERS", "8")
+        or os.environ.get("VAQUILL_TITLE_WORKERS", "2")
     )
     print(f"[scrapeWI] running {len(work)} chapters with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:

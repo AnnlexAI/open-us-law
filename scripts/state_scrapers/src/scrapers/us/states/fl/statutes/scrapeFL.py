@@ -185,7 +185,7 @@ def _build_title_work(node_parent: Node) -> List[Tuple[Node, str]]:
 def scrape_all_titles(node_parent: Node):
     """Walk all FL titles in parallel.
 
-    Concurrency via ``VAQUILL_TITLE_WORKERS`` (default 8). Title-level resume
+    Concurrency via ``VAQUILL_TITLE_WORKERS`` (default 2). Title-level resume
     via ``state_fl_titles_done.txt``; set ``VAQUILL_FORCE_RESCRAPE=1`` to
     re-scrape titles already on disk.
     """
@@ -207,7 +207,7 @@ def scrape_all_titles(node_parent: Node):
         except Exception as e:
             return (number, "fail", f"{type(e).__name__}: {e}"[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeFL] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, item) for item in work):

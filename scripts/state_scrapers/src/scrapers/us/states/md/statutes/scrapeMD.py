@@ -202,7 +202,7 @@ def scrape_all_articles(corpus_node: Node) -> None:
     # silently does nothing here.
     workers = int(
         os.environ.get("VAQUILL_ARTICLE_WORKERS")
-        or os.environ.get("VAQUILL_TITLE_WORKERS", "8")
+        or os.environ.get("VAQUILL_TITLE_WORKERS", "2")
     )
     print(
         f"[scrapeMD] running {len(work)} articles with {workers} parallel workers",

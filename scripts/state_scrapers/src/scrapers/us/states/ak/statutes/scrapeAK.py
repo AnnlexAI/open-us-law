@@ -15,7 +15,7 @@ The site is JS-driven but exposes plain HTML fragments via three endpoints:
   Section body:          ?media=print&secStart=X&secEnd=X        -> <div class="statute">
   Section history/refs:  ?type=xRef&sec=X                        -> history block
 
-Resume + parallelism mirror the DE scraper: env VAQUILL_TITLE_WORKERS (default 8),
+Resume + parallelism mirror the DE scraper: env VAQUILL_TITLE_WORKERS (default 2),
 title-level resume via state_ak_titles_done.txt, and HTTP-pool reuse through
 vaquill_pipeline.http_client (when available).
 """
@@ -109,7 +109,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
     """Fetch every title's TOC fragment and dispatch each title in parallel.
 
     Each title is independent (no shared state at the title level), so we hand
-    them to a ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 8).
+    them to a ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 2).
     The HTTP layer uses a connection pool so concurrent requests share
     keep-alive sockets.
     """
@@ -169,7 +169,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
         except Exception as exc:
             return (title_node.number, "fail", str(exc)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeAK] running {len(work)} titles with {workers} parallel workers",
         flush=True,

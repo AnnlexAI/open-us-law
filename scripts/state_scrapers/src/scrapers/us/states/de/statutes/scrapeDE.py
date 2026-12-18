@@ -142,7 +142,7 @@ def scrape_all_titles(node_parent: Node):
 
     Each title is fully independent of every other title (no shared state at
     the title level), so we hand them to a ThreadPoolExecutor. Concurrency
-    is set by env var ``VAQUILL_TITLE_WORKERS`` (default 8). The HTTP layer
+    is set by env var ``VAQUILL_TITLE_WORKERS`` (default 2). The HTTP layer
     uses a connection pool so concurrent requests share keep-alive sockets.
     JsonlSink + patch._state_lock serialize the small critical
     sections - everything else (HTTP, parse) runs in parallel.
@@ -207,7 +207,7 @@ def scrape_all_titles(node_parent: Node):
         except Exception as e:
             return (number, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeDE] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, item) for item in work):

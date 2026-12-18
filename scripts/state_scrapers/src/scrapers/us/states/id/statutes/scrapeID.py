@@ -96,7 +96,7 @@ def _scrape_toc(corpus_node: Node) -> None:
     """Parse the Idaho Code TOC and dispatch per title.
 
     Titles are independent of one another, so they run in a
-    ``ThreadPoolExecutor`` (default 8 workers, override via
+    ``ThreadPoolExecutor`` (default 2 workers, override via
     ``VAQUILL_TITLE_WORKERS``). Title-level resume persists completed titles
     to ``state_id_titles_done.txt``. Set ``VAQUILL_FORCE_RESCRAPE=1`` to
     re-scrape everything.
@@ -164,7 +164,7 @@ def _scrape_toc(corpus_node: Node) -> None:
         except Exception as e:  # noqa: BLE001
             return (node.number, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeID] running {len(work)} titles with {workers} parallel workers",
         flush=True,

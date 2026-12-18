@@ -121,7 +121,7 @@ def _mark_title_done(number: str) -> None:
 def _scrape_all_titles(corpus_node: Node) -> None:
     """Scrape all SDCL titles in parallel with resume support.
 
-    Concurrency via env ``VAQUILL_TITLE_WORKERS`` (default 8).
+    Concurrency via env ``VAQUILL_TITLE_WORKERS`` (default 2).
     Resume: titles previously completed are persisted in
     ``state_sd_titles_done.txt`` and skipped on re-runs.
     Set ``VAQUILL_FORCE_RESCRAPE=1`` to override.
@@ -186,7 +186,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (title_label, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeSD] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, item) for item in work):

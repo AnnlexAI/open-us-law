@@ -60,7 +60,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
     the title list, then one chapter-listing fetch per title (~16 requests
     total). It inserts the title + chapter structure nodes and collects the
     chapter nodes. The second pass fans the chapters out to a
-    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 8, matching
+    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 2, matching
     scrapeWA / scrapeAK).
 
     Why chapters and not titles: each chapter is an independent subtree
@@ -141,7 +141,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
         except Exception as exc:
             return (chapter_node.number, "fail", str(exc)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeIA] running {len(work)} chapters with {workers} parallel workers",
         flush=True,

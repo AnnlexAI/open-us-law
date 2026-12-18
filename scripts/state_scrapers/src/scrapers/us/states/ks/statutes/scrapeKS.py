@@ -71,7 +71,7 @@ _HEADERS = {
 
 # Worker count for the parallel chapter pool. Read once at import so the
 # session's connection pool can be sized to match.
-_WORKERS = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+_WORKERS = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
 
 # The session is shared across the worker threads. That is safe here because
 # the headers are set once below and never mutated per request, and a
@@ -132,7 +132,7 @@ def _scrape_all_chapters(corpus_node: Node) -> None:
     Each chapter is an independent subtree (chapter page -> articles ->
     sections) with no shared state, and the JSONL sink + counters in
     vaquill_pipeline.patch are lock-protected, so chapters fan out to a
-    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 8, matching
+    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 2, matching
     scrapeWA / scrapeAK). Chapter is the right level here: the ~90 chapters
     are numerous enough to keep every worker busy, and they are discovered up
     front from the single TOC page rather than by walking a linked list.

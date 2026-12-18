@@ -273,7 +273,7 @@ def _discover_chapters_live() -> list[tuple[str, str]]:
 def scrape_all_chapters(corpus_node: Node) -> None:
     """Discover all chapters live from the TOC dropdown and scrape each one.
 
-    Concurrency is set by env var VAQUILL_TITLE_WORKERS (default 8); WV calls
+    Concurrency is set by env var VAQUILL_TITLE_WORKERS (default 2); WV calls
     its top-level units "chapters" but we reuse the DE knob so ops stays
     consistent across state scrapers.
 
@@ -327,7 +327,7 @@ def scrape_all_chapters(corpus_node: Node) -> None:
         except Exception as e:  # noqa: BLE001
             return (node.number, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeWV] running {len(work)} chapters with {workers} parallel workers",
         flush=True,

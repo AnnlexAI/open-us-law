@@ -44,7 +44,7 @@ def _session() -> requests.Session:
     global _SESSION
     if _SESSION is None:
         s = requests.Session()
-        pool = max(int(os.environ.get("VAQUILL_HTTP_POOL", "40")), 40)
+        pool = int(os.environ.get("VAQUILL_HTTP_POOL", "4"))
         adapter = requests.adapters.HTTPAdapter(
             pool_connections=pool, pool_maxsize=pool, max_retries=0
         )

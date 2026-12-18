@@ -161,7 +161,7 @@ def scrape_all_chapters(corpus_node: Node) -> None:
             continue
         work.append(chapter_node)
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeNE] running {len(work)} chapters with {workers} parallel workers",
         flush=True,

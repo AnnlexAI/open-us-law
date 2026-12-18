@@ -157,7 +157,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
 
     Titles are independent at the title level, so we hand them to a
     ``ThreadPoolExecutor``. Concurrency is set by ``VAQUILL_TITLE_WORKERS``
-    (default 8). Title-level resume is persisted to
+    (default 2). Title-level resume is persisted to
     ``state_mt_titles_done.txt``; set ``VAQUILL_FORCE_RESCRAPE=1`` to override.
     """
     from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -188,7 +188,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (node.number, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeMT] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, n) for n in work):

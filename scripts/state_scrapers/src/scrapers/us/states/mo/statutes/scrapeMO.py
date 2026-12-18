@@ -82,7 +82,7 @@ def _scrape_toc(corpus_node: Node) -> None:
 
     Chapter is therefore the outermost independent level: each chapter page and
     its sections share no state with sibling chapters, so chapters fan out to a
-    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 8, matching
+    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 2, matching
     scrapeWA/scrapeAK). The crawl is latency-bound at one request per section.
 
     NOTE: MO deliberately has no chapters_done resume file -- every run
@@ -158,7 +158,7 @@ def _scrape_toc(corpus_node: Node) -> None:
         except Exception as exc:
             return (chapter_node.number, "fail", str(exc)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeMO] running {len(work)} chapters with {workers} parallel workers",
         flush=True,

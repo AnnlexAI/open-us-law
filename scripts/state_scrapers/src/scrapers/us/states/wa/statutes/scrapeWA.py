@@ -68,7 +68,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
     Each title is an independent subtree (title page -> chapters -> sections)
     with no shared state, and the JSONL sink + counters in
     vaquill_pipeline.patch are lock-protected, so titles fan out to a
-    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 8, matching
+    ThreadPoolExecutor sized by VAQUILL_TITLE_WORKERS (default 2, matching
     scrapeAK).
 
     Why: apps.leg.wa.gov is a slow legacy backend (~3s/page), so a full crawl
@@ -127,7 +127,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
         except Exception as exc:
             return (title_node.number, "fail", str(exc)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(
         f"[scrapeWA] running {len(work)} titles with {workers} parallel workers",
         flush=True,

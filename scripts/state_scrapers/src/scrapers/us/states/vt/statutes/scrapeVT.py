@@ -146,7 +146,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
     """Fetch the root TOC and iterate over title links.
 
     Titles are independent units; we hand them to a ThreadPoolExecutor
-    (size from ``VAQUILL_TITLE_WORKERS``, default 8). Completed titles are
+    (size from ``VAQUILL_TITLE_WORKERS``, default 2). Completed titles are
     persisted in ``state_vt_titles_done.txt`` for resume. Set
     ``VAQUILL_FORCE_RESCRAPE=1`` to override.
     """
@@ -204,7 +204,7 @@ def _scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (str(node.number), "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeVT] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, n) for n in work):

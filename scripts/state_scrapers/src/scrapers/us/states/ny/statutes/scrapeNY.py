@@ -247,7 +247,7 @@ def _enumerate_laws(category_url: str) -> list[tuple[str, str, str]]:
 def scrape_all_laws(corpus_node: Node) -> None:
     """Enumerate every NY law across all 5 categories and scrape in parallel.
 
-    Concurrency is controlled by ``VAQUILL_TITLE_WORKERS`` (default 8). Each
+    Concurrency is controlled by ``VAQUILL_TITLE_WORKERS`` (default 2). Each
     law is independent. Law-level resume via ``state_ny_chapters_done.txt``.
     Set ``VAQUILL_FORCE_RESCRAPE=1`` to override.
     """
@@ -297,7 +297,7 @@ def scrape_all_laws(corpus_node: Node) -> None:
         _mark_law_done(law_abbr)
         return (law_abbr, "ok", f"{sections} sections")
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeNY] running {len(work)} laws with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(_do_law, item) for item in work]

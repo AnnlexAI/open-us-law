@@ -124,7 +124,7 @@ def scrape_all_parts(corpus_node: Node) -> None:
         insert_node(part_node, TABLE_NAME, ignore_duplicate=True, debug_mode=True)
         work.append(part_node)
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeMN] running {len(work)} parts with {workers} parallel workers", flush=True)
 
     def _do_part(part_node: Node) -> Tuple[str, str, str | None]:

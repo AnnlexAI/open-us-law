@@ -175,7 +175,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
             continue
         work.append(title_node)
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeME] running {len(work)} titles with {workers} parallel workers", flush=True)
 
     def _do_title(tn: Node):

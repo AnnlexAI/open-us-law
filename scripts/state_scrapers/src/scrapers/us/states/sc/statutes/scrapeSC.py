@@ -97,7 +97,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
     """Fetch the master TOC and iterate over all title links in parallel.
 
     Title-level resume via ``state_sc_titles_done.txt``. Concurrency set by
-    ``VAQUILL_TITLE_WORKERS`` env var (default 8). Set
+    ``VAQUILL_TITLE_WORKERS`` env var (default 2). Set
     ``VAQUILL_FORCE_RESCRAPE=1`` to ignore the resume file.
     """
     soup = get_url_as_soup(TOC_URL)
@@ -150,7 +150,7 @@ def scrape_all_titles(corpus_node: Node) -> None:
         except Exception as e:
             return (tn.number, "fail", str(e)[:200])
 
-    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "8"))
+    workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeSC] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, tn) for tn in work):
