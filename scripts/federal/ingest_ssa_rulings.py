@@ -85,11 +85,11 @@ BASE = "https://www.ssa.gov/OP_Home/rulings"
 LANDING = f"{BASE}/"
 TOC_URL = f"{BASE}/rulings-toc.html"
 
-# Full desktop-Chrome UA. Bare "Mozilla/5.0" is 403'd by Akamai on ssa.gov.
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36"
-)
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+# Annlex identity (upstream sent a desktop-Chrome UA here; ssa.gov's Akamai may refuse ours).
+USER_AGENT = ANNLEX_USER_AGENT
 
 # Programs and their master-TOC URLs. Program name -> (toc_url, canonical_name,
 # canonical_prefix used in ruling numbers on this program's index pages).

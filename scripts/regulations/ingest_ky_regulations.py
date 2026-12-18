@@ -63,10 +63,10 @@ KY_BASE = "https://apps.legislature.ky.gov"
 KY_TITLES_TOC = f"{KY_BASE}/law/kar/titles.htm"
 KY_TITLES_DIR = f"{KY_BASE}/law/kar/titles"
 
-_MOZ_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36"
-)
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+_MOZ_UA = ANNLEX_USER_AGENT
 
 # Only these statuses represent the in-force body of law. Proposed / Withdrawn /
 # Repealed / Inactive / Expired are recorded if encountered but not ingested,

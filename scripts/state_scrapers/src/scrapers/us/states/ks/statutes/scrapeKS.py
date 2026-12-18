@@ -60,13 +60,12 @@ TOC_URL = f"{BASE_URL}/{SESSION}/laws/"
 
 RESERVED_KEYWORDS = ["repealed", "reserved", "expired", "renumbered"]
 
+sys.path.append(str(Path(__file__).resolve().parents[7]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
 # Brotli-safe browser headers for direct requests.
 _HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": ANNLEX_USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
     "Accept-Encoding": "gzip, deflate",

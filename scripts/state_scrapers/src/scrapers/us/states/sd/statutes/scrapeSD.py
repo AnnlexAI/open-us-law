@@ -543,6 +543,10 @@ _FETCH_MAX_ATTEMPTS = 4
 _FETCH_BACKOFF_BASE = 1.5  # seconds: 1.5, 3, 6, 12...
 
 
+sys.path.append(str(Path(__file__).resolve().parents[7]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+
 def _fetch_raw(url: str) -> Optional[bytes]:
     """Fetch URL bytes with retry+exponential backoff on transient failure.
 
@@ -556,7 +560,7 @@ def _fetch_raw(url: str) -> Optional[bytes]:
         fetch_bytes = None  # type: ignore[assignment]
         _has_pipeline = False
 
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; VaquillBot/1.0)"}
+    headers = {"User-Agent": ANNLEX_USER_AGENT}
     last_exc: Optional[Exception] = None
 
     for attempt in range(1, _FETCH_MAX_ATTEMPTS + 1):

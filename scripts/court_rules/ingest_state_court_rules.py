@@ -35,7 +35,10 @@ DATA_DIR = Path(os.environ.get("OUT_DIR", "./data"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUT = DATA_DIR / "state_court_rules_chunks.jsonl"
 
-UA = "Mozilla/5.0 (Vaquill ingestion bot; +https://vaquill.ai)"
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+UA = ANNLEX_USER_AGENT
 
 
 def _load_env() -> None:

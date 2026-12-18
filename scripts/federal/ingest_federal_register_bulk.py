@@ -104,7 +104,10 @@ _load_env()
 
 FR_API = "https://www.federalregister.gov/api/v1"
 GOVINFO_BULK = "https://www.govinfo.gov/bulkdata/FR"
-UA = "Vaquill-Legal-Ingest/2.0 (contact: priyansh@vaquill.ai)"
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+UA = ANNLEX_USER_AGENT
 
 DATA_DIR = Path(os.environ.get("OUT_DIR", "./data"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)

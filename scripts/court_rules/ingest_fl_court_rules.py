@@ -55,7 +55,10 @@ DATA_DIR = Path(os.environ.get("OUT_DIR", "./data"))
 OUT = DATA_DIR / "state_fl_court_rules.jsonl"
 
 FL_INDEX = "https://www.floridabar.org/rules/ctproc/"
-UA = "Mozilla/5.0 (open-us-law ingestion bot; +https://github.com/Vaquill-AI/open-us-law)"
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+UA = ANNLEX_USER_AGENT
 
 
 # Each chapter: slug -> {chapter number token, name, citation_prefix, seed PDF}.

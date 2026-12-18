@@ -54,9 +54,12 @@ from src.utils.scrapingHelpers import (  # noqa: E402
 # count needs to stay low to avoid Cloudflare rate-limits.
 # ---------------------------------------------------------------------------
 
+sys.path.append(str(Path(__file__).resolve().parents[7]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
 _SESSION = requests.Session()
 _SESSION.headers.update({
-    "User-Agent": "curl/8.7.1",
+    "User-Agent": ANNLEX_USER_AGENT,
     "Accept": "*/*",
 })
 

@@ -77,10 +77,10 @@ OUT = DATA_DIR / "state_mn_regulations.jsonl"
 MN_BASE = "https://www.revisor.mn.gov"
 MN_TOC = f"{MN_BASE}/rules/numerical/"
 
-_MOZ_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36"
-)
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+_MOZ_UA = ANNLEX_USER_AGENT
 
 
 def _load_env() -> None:

@@ -37,6 +37,12 @@ def _key() -> str:
     return k
 
 
+import sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+
 def _get(path: str, params: dict | None = None, retries: int = 5) -> dict:
     q = dict(params or {})
     q["key"] = _key()
@@ -49,7 +55,7 @@ def _get(path: str, params: dict | None = None, retries: int = 5) -> dict:
                 # US proxy; give them a generous read timeout.
                 data = json.loads(_fetch_html(url, timeout=120))
             else:
-                req = ur.Request(url, headers={"Accept": "application/json", "User-Agent": "vaquill-corpus/1.0"})
+                req = ur.Request(url, headers={"Accept": "application/json", "User-Agent": ANNLEX_USER_AGENT})
                 with ur.urlopen(req, timeout=120) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
             if not data.get("success", False):

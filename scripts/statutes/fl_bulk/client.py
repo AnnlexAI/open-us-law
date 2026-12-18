@@ -34,7 +34,12 @@ from vaquill_pipeline import http_client
 
 SITE = "http://www.leg.state.fl.us/statutes"
 INDEX = f"{SITE}/index.cfm"
-_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+import sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+_UA = ANNLEX_USER_AGENT
 
 _SESSION: requests.Session | None = None
 

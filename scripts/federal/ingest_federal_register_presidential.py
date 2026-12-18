@@ -34,7 +34,10 @@ DATA_DIR = Path(os.environ.get("OUT_DIR", "./data"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUT = DATA_DIR / "executive_actions_chunks.jsonl"
 
-UA = "Mozilla/5.0 (open-us-law ingestion bot; +https://github.com/Vaquill-AI/open-us-law)"
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+UA = ANNLEX_USER_AGENT
 FR_BASE = "https://www.federalregister.gov/api/v1/documents"
 
 

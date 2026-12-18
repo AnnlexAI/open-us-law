@@ -23,6 +23,13 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.remote.webdriver import WebDriver
 
+import sys
+from pathlib import Path
+
+# Annlex fork: fail at import, before any fetch, when ANNLEX_USER_AGENT is unset.
+sys.path.append(str(Path(__file__).resolve().parents[3]))  # scripts/, for annlex_identity
+import annlex_identity  # noqa: E402,F401
+
 
 def insert_jurisdiction_and_corpus_node(country_code: str, jurisdiction_code: str, corpus_code: str) -> Node:
     """

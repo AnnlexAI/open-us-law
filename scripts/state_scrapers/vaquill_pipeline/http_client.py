@@ -5,14 +5,14 @@ Adopted instead of reinvented:
       via sid). Set DATAIMPULSE_USERNAME / DATAIMPULSE_PASSWORD.
     - a scraping service fallback for sites known to challenge bots
       (Cloudflare, Akamai). Set SCRAPER_SERVICE_API_KEY.
-    - 4-profile User-Agent rotation matching the news repo (Chrome 130/131
-      on Windows/macOS/Linux with Sec-Ch-Ua hints).
+    - One honest User-Agent (ANNLEX_USER_AGENT, see scripts/annlex_identity.py),
+      no rotation and no browser client-hint headers (Annlex fork).
     - Cloudflare challenge detection + retry with a fresh session.
     - Custom retry/backoff (no separate tenacity layer needed).
 
 This single ``fetch_html`` is used by ``scrapingHelpers.get_url_as_soup``
-so every upstream state scraper transparently gets proxy + UA rotation +
-Cloudflare bypass without code changes.
+so every upstream state scraper transparently gets the same identity,
+proxy handling and Cloudflare-challenge detection without code changes.
 """
 from __future__ import annotations
 
@@ -26,6 +26,11 @@ from typing import Any, Dict, Optional
 import requests
 
 from .log import get_logger
+
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
 
 _log = get_logger(component="http_client")
 
@@ -66,39 +71,15 @@ def _get_session() -> requests.Session:
 
 
 # ---------------------------------------------------------------------------
-# Browser profiles (port of news repo BROWSER_PROFILES)
+# Identity: one profile, no rotation (Annlex fork)
 # ---------------------------------------------------------------------------
 
-_BROWSER_PROFILES = [
-    {
-        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "sec_ch_ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
-        "platform": '"Windows"',
-    },
-    {
-        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "sec_ch_ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
-        "platform": '"macOS"',
-    },
-    {
-        "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "sec_ch_ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
-        "platform": '"Linux"',
-    },
-    {
-        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-              "(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-        "sec_ch_ua": '"Chromium";v="130", "Google Chrome";v="130", "Not?A_Brand";v="99"',
-        "platform": '"Windows"',
-    },
-]
+_PROFILE = {"ua": ANNLEX_USER_AGENT}
 
 
 def _random_profile() -> Dict[str, str]:
-    return random.choice(_BROWSER_PROFILES)
+    """Upstream name kept for the bulk clients that call it; always one profile."""
+    return _PROFILE
 
 
 # ---------------------------------------------------------------------------
@@ -421,23 +402,14 @@ def fetch_html(
                 _log.warning("scraper_service_error", url=url, error=str(e))
                 last_exc = e
 
-        # 2) Standard request with rotated UA + (optional) residential proxy.
+        # 2) Standard request with the Annlex UA + (optional) residential proxy.
         profile = _random_profile()
         proxies = _proxy_for(country_code) if use_proxy_this_attempt else None
         headers = {
             "User-Agent": profile["ua"],
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,"
-                      "image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.9",
             "Accept-Encoding": "gzip, deflate, br",
-            "Sec-Ch-Ua": profile["sec_ch_ua"],
-            "Sec-Ch-Ua-Mobile": "?0",
-            "Sec-Ch-Ua-Platform": profile["platform"],
-            "Sec-Fetch-Dest": "document",
-            "Sec-Fetch-Mode": "navigate",
-            "Sec-Fetch-Site": "none",
-            "Sec-Fetch-User": "?1",
-            "Upgrade-Insecure-Requests": "1",
             "Cache-Control": "no-cache",
             "Pragma": "no-cache",
             "Connection": "keep-alive",
@@ -506,7 +478,7 @@ def fetch_bytes(
 ) -> tuple[bytes, str]:
     """Fetch a non-HTML resource (PDF / XML / JSON / DOCX), return ``(body, content_type)``.
 
-    Uses the same UA rotation + proxy logic as ``fetch_html`` and also pushes
+    Uses the same UA + proxy logic as ``fetch_html`` and also pushes
     the bytes to R2 so chunks can reference the source file. Use this from
     scrapers instead of ``requests.get(...)`` for any non-HTML fetch.
 

@@ -60,7 +60,10 @@ from scripts.lib.pdf_extract import PdfExtractionUnavailable, pdf_to_text  # noq
 DATA_DIR = Path(os.environ.get("OUT_DIR", "./data"))
 OUT = DATA_DIR / "state_constitutions_chunks.jsonl"
 
-UA = "Mozilla/5.0 (Vaquill ingestion bot; +https://vaquill.ai)"
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+UA = ANNLEX_USER_AGENT
 
 
 # ---------------------------------------------------------------------------
@@ -133,10 +136,7 @@ def _us_proxies() -> dict | None:
     return {"http": url, "https": url}
 
 
-_MOZ_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36"
-)
+_MOZ_UA = ANNLEX_USER_AGENT
 
 
 def fetch_text(url: str, retries: int = 4, use_us_proxy: bool = False) -> str:

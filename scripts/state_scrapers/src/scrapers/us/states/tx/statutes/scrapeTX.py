@@ -113,12 +113,11 @@ TX_CODES: List[Tuple[str, str]] = [
 
 RESERVED_KEYWORDS = ["[Repealed", "[Expired", "[Reserved", "Repealed"]
 
+sys.path.append(str(Path(__file__).resolve().parents[7]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
 REQUEST_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/120.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": ANNLEX_USER_AGENT,
     "Accept": "application/json, text/html, */*",
     "Origin": STATUTE_ORIGIN,
     "Referer": STATUTE_ORIGIN + "/",

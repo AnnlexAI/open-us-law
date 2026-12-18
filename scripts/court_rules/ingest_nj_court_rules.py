@@ -78,10 +78,10 @@ NJ_PDF_ROOTS = [
     "https://www.njcourts.gov/sites/default/files/r{part}-{chapter}.pdf",
     "https://www.njcourts.gov/attorneys/assets/rules/r{part}-{chapter}.pdf",
 ]
-UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36"
-)
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # scripts/, for annlex_identity
+from annlex_identity import ANNLEX_USER_AGENT  # noqa: E402
+
+UA = ANNLEX_USER_AGENT
 
 # Part number -> name. Chapters per part are discovered by probing r{p}-{c}.pdf.
 PART_NAMES = {
