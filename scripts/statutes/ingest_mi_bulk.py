@@ -26,10 +26,8 @@ match the scraper path exactly. The Chapter/Act/Section triple reproduces the
 existing act_id scheme (e.g. 750.316 -> STATE_MI_C750_AAct-328-of-1931_S750.316);
 verified against Qdrant by mi_bulk/verify_act_ids.py before any full run.
 
-Phase separation: ALL chapters are fetched + parsed first (client does no R2
-write), THEN every section is chunked (node_to_chunks does the R2 upload). This
-sidesteps the r2_sync crawl/chunk race and keeps the proxy busy on one phase at a
-time.
+Phase separation: ALL chapters are fetched + parsed first, THEN every section is
+chunked. This keeps the proxy busy on one phase at a time.
 
 Run on the scraper box (Michigan gov geo-blocks the box; proxy egress required):
     docker exec -d -e VAQUILL_USE_PROXY=1 -e VAQUILL_R2_UPLOAD=1 -e VAQUILL_R2_POOL=64 \

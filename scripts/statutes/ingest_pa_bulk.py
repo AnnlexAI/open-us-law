@@ -26,7 +26,7 @@ preserves PA's constitution + court rules) replaces the old points -- see
 verify_act_ids.py for the reproduction / coverage measurement.
 
 Phases are separated (fetch+parse ALL titles, THEN chunk ALL sections) so the
-r2_sync crawl/chunk race never triggers and the proxy phase is bounded.
+proxy phase is bounded.
 
 Run on the scraper box (palegis geo-blocks the box; US proxy egress required):
     docker exec -d -e VAQUILL_USE_PROXY=1 -e VAQUILL_R2_UPLOAD=1 -e VAQUILL_R2_POOL=64 \

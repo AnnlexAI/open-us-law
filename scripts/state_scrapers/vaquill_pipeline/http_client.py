@@ -478,8 +478,7 @@ def fetch_bytes(
 ) -> tuple[bytes, str]:
     """Fetch a non-HTML resource (PDF / XML / JSON / DOCX), return ``(body, content_type)``.
 
-    Uses the same UA + proxy logic as ``fetch_html`` and also pushes
-    the bytes to R2 so chunks can reference the source file. Use this from
+    Uses the same UA + proxy logic as ``fetch_html``. Use this from
     scrapers instead of ``requests.get(...)`` for any non-HTML fetch.
 
     Like ``fetch_html``, this prefers a DIRECT fetch and only falls back to the

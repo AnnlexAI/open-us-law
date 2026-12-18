@@ -259,8 +259,7 @@ def build_records(
         "chunks": 0,
     }
 
-    # PHASE 1 -- fetch + parse every chapter page (network-bound; no R2 writes
-    # here, so _stem_index stays empty and the r2_sync race cannot occur). Section
+    # PHASE 1 -- fetch + parse every chapter page (network-bound). Section
     # records are collected in memory and chunked in phase 2.
     pending: list[dict] = []
     t0 = time.time()

@@ -28,9 +28,8 @@ chapter is embedded in the section number, so the act_id reproduces exactly
 (22-16-4 -> STATE_SD_T22_C16_S22-16-4); verified against Qdrant by
 sd_bulk/verify_act_ids.py before any full run.
 
-Phase-separated (crawl then chunk) so the r2_sync in-process url map is never
-read+written concurrently: Phase 1 fetches + parses ALL titles (pure HTTP + parse,
-no R2); Phase 2 runs node_to_chunks over every parsed section (the only R2 writer).
+Phase-separated (crawl then chunk): Phase 1 fetches + parses ALL titles (pure
+HTTP + parse); Phase 2 runs node_to_chunks over every parsed section.
 
 Run on the scraper box (SDLRC is served from the Azure US Gov cloud and geo-fences
 non-US egress; proxy egress required from Hetzner):
@@ -87,8 +86,7 @@ def crawl_and_parse(year: int, fetch_workers: int, limit: int = 0):
     """Fetch every SDCL title 1-62 and parse it into section records.
 
     Returns (sections, stats) where each section is a
-    (SDSection, body_paragraphs, source, status) tuple. Pure HTTP + parse, so
-    the r2_sync url map is untouched here (Phase 2 is the only R2 writer).
+    (SDSection, body_paragraphs, source, status) tuple. Pure HTTP + parse.
     """
     titles = C.candidate_title_labels()
     if limit:

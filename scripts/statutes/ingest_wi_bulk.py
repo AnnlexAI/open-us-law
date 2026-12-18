@@ -237,13 +237,9 @@ def build_records(workers: int, limit_chapters: int = 0) -> tuple[list[dict], di
     }
     out: list[dict] = []
 
-    # PHASE 1 -- crawl every chapter (worker threads). Only fetch_html/upload_source
-    # write r2_sync's shared _stem_index here; nothing iterates it, so the writes
-    # are race-free. Chunking is deferred to phase 2 on purpose: node_to_chunks
-    # calls r2_sync.lookup_all_formats, which ITERATES _stem_index -- doing that
-    # while phase-1 workers are still writing it raises "dictionary changed size
-    # during iteration" and drops the section's R2 links. Separating the phases
-    # freezes _stem_index before any lookup runs.
+    # PHASE 1 -- crawl every chapter (worker threads). Chunking is deferred to
+    # phase 2 (upstream did this to avoid a race in its R2 upload module, which
+    # this fork does not include).
     pending: list[tuple[str, dict]] = []
     t0 = time.time()
     done = 0

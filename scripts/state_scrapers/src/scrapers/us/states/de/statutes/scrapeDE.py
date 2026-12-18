@@ -93,21 +93,6 @@ def main():
     scrape_all_titles(corpus_node)
 
 
-def _fetch_title_pdf(href: str, title_num: str) -> None:
-    """Pull the Authenticated PDF for a title through fetch_bytes so it lands
-    in R2 alongside the HTML. Per-section chunks pick it up via the stem
-    index, exposing r2_pdf_url next to r2_html_url for cross-format highlight.
-    """
-    pdf_href = href.replace("index.html", f"title{title_num}.pdf")
-    pdf_url = f"{BASE_URL}/{pdf_href}"
-    try:
-        from vaquill_pipeline.http_client import fetch_bytes
-        fetch_bytes(pdf_url, timeout=60, max_retries=2)
-    except Exception as e:
-        # Non-fatal: HTML chunks are still good even if PDF mirror fails.
-        print(f"[warn] DE title {title_num} PDF skipped: {e}", flush=True)
-
-
 def scrape_constitution(node_parent: Node) -> None:
     """Delaware Constitution. Lives at /constitution/index.html with the
     Authenticated PDF at /constitution/constitution.pdf. Treated as a
@@ -125,12 +110,6 @@ def scrape_constitution(node_parent: Node) -> None:
         parent=node_parent.node_id,
     )
     insert_node(const_node, TABLE_NAME, ignore_duplicate=True, debug_mode=True)
-    # PDF -> R2 (no chunks emitted from PDF; HTML chunks reference both)
-    try:
-        from vaquill_pipeline.http_client import fetch_bytes
-        fetch_bytes(f"{BASE_URL}/constitution/constitution.pdf", timeout=60, max_retries=2)
-    except Exception as e:
-        print(f"[warn] DE constitution PDF skipped: {e}", flush=True)
     try:
         recursive_scrape(const_node)
     except Exception as e:
@@ -165,7 +144,7 @@ def scrape_all_titles(node_parent: Node):
     the title level), so we hand them to a ThreadPoolExecutor. Concurrency
     is set by env var ``VAQUILL_TITLE_WORKERS`` (default 8). The HTTP layer
     uses a connection pool so concurrent requests share keep-alive sockets.
-    JsonlSink + r2_sync + patch._state_lock all serialize the small critical
+    JsonlSink + patch._state_lock serialize the small critical
     sections - everything else (HTTP, parse) runs in parallel.
 
     Resume: titles previously completed are persisted in
@@ -222,7 +201,6 @@ def scrape_all_titles(node_parent: Node):
     def _do_title(item):
         title_node, href, number = item
         try:
-            _fetch_title_pdf(href, number)
             recursive_scrape(title_node)
             _mark_title_done(number)
             return (number, "ok", None)

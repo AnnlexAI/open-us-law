@@ -51,7 +51,7 @@ Citation format:
     "Mass. Gen. Laws ch. <C>, sec. <S>"
 
 Vaquill integration:
-* vaquill_pipeline.patch.install() for r2_sync + JsonlSink in insert_node.
+* vaquill_pipeline.patch.install() for JsonlSink in insert_node.
 * Title-level resume via state_ma_units_done.txt
   (VAQUILL_FORCE_RESCRAPE=1 overrides).
 * Title-level ThreadPoolExecutor (VAQUILL_TITLE_WORKERS, default 8).
@@ -92,7 +92,7 @@ from src.utils.scrapingHelpers import (
     insert_node,
 )
 
-# Vaquill pipeline integration: install patches for r2_sync + JsonlSink + state lock.
+# Vaquill pipeline integration: install patches for JsonlSink + state lock.
 try:
     from vaquill_pipeline import patch as _vaquill_patch
     _vaquill_patch.install()

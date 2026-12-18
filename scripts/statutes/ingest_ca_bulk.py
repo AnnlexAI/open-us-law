@@ -169,11 +169,10 @@ def build_records(z: RemoteZip, session: str, limit: int = 0, workers: int = 8) 
         """Build ONE section (possibly combining versions) for a node_id group.
 
         All per-section work runs in the worker: zip reads, CAML conversion, and
-        node_to_chunks -- the expensive call, since it uploads the section text
-        to R2 (one network PUT). Keeping node_to_chunks in the main loop pinned
-        the run to one thread at ~1/s; here the pool actually parallelizes it. It
-        is safe concurrently: the scrapers already drive node_to_chunks from 8
-        threads via vaquill_pipeline.patch, and r2_sync locks client creation.
+        node_to_chunks. Keeping node_to_chunks in the main loop pinned the run
+        to one thread at ~1/s; here the pool actually parallelizes it. It is safe
+        concurrently: the scrapers already drive node_to_chunks from 8 threads via
+        vaquill_pipeline.patch.
         """
         node_id, rows = item
         code = (T.unquote(rows[0][T.S_CODE]) or "").upper()

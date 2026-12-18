@@ -13,8 +13,6 @@ Notes:
   We therefore fetch with a local helper that omits ``br`` from the
   accept-encoding header so the server falls back to gzip, which
   ``requests`` handles natively.
-- R2 upload is triggered opportunistically via the pipeline's
-  ``r2_sync.upload_source`` helper (best-effort, no hard dependency).
 """
 from __future__ import annotations
 
@@ -93,32 +91,20 @@ _SESSION.mount("http://", _ADAPTER)
 
 
 # ---------------------------------------------------------------------------
-# HTTP helper (no Brotli, with best-effort R2 upload)
+# HTTP helper (no Brotli)
 # ---------------------------------------------------------------------------
 
 def _get_soup(url: str, retries: int = 3, delay: float = 1.5) -> BeautifulSoup:
     """Fetch a URL and return a BeautifulSoup object.
 
     Uses ``requests`` directly (not the pipeline http_client) to avoid the
-    Brotli decompression issue on kslegislature.gov.  Triggers a best-effort
-    R2 source upload via the pipeline helper when available.
+    Brotli decompression issue on kslegislature.gov.
     """
     last_exc: Optional[BaseException] = None
     for attempt in range(1, retries + 1):
         try:
             resp = _SESSION.get(url, timeout=30, allow_redirects=True)
             resp.raise_for_status()
-            # Best-effort R2 upload (no-op if pipeline is not configured).
-            try:
-                from vaquill_pipeline import r2_sync
-                r2_sync.upload_source(
-                    state=r2_sync._state_for_run,
-                    url=url,
-                    body=resp.content,
-                    content_type=resp.headers.get("Content-Type"),
-                )
-            except Exception:
-                pass
             return BeautifulSoup(resp.text, "html.parser")
         except Exception as exc:
             last_exc = exc

@@ -106,8 +106,8 @@ def _mark_title_done(number: str) -> None:
 
 
 def main():
-    # Install the vaquill_pipeline patches (JsonlSink, r2_sync, http_client
-    # routing for get_url_as_soup) so this scraper emits chunks + R2 mirrors
+    # Install the vaquill_pipeline patches (JsonlSink, http_client
+    # routing for get_url_as_soup) so this scraper emits chunks
     # the same way scrapeDE does.
     try:
         from vaquill_pipeline import patch
