@@ -310,6 +310,16 @@ def node_to_chunks(node, state_code: str, year: int) -> List[Dict[str, Any]]:
             break
 
     act_id = _act_id(node, state_code)
+    # Annlex fork: per-section extras a scraper puts in core_metadata (SC: notes
+    # and conditional-version numbering). Version 2+ of a repeated section gets
+    # its own act_id; version 1 keeps the plain one.
+    extras = getattr(node, "core_metadata", None) or {}
+    version_index = extras.get("version_index")
+    if version_index and version_index > 1:
+        act_id = f"{act_id}_V{version_index}"
+    addendum = getattr(node, "addendum", None)
+    history_add = getattr(addendum, "history", None) if addendum else None
+    history = getattr(history_add, "text", "") or ""
     breadcrumb = _build_breadcrumb(node)
     display_path = _build_display_path(state_code, breadcrumb)
     state_name = _STATE_NAMES.get(state_code.lower(), state_code.upper())
@@ -385,6 +395,10 @@ def node_to_chunks(node, state_code: str, year: int) -> List[Dict[str, Any]]:
             "renumbered_to": "",
             "transferred_to": "",
 
+            # Verbatim history line (Annlex fork); amendment_years above is a
+            # regex guess from the body text, not parsed from this.
+            "history": history,
+
             # State-specific
             "level_classifier": node.level_classifier,
             "top_level_title": getattr(node, "top_level_title", None) or "",
@@ -397,6 +411,9 @@ def node_to_chunks(node, state_code: str, year: int) -> List[Dict[str, Any]]:
             "parent_chunk_id": parent_chunk_id,
             "full_text_sha1": hashlib.sha1(text.encode("utf-8")).hexdigest(),
         }
+        for key in ("editorial_notes", "version_index", "version_count"):
+            if key in extras:
+                metadata[key] = extras[key]
 
         # Enrich from the FULL section text (not the chunk slice) so cross-
         # references and amendment years aren't lost when a long section gets

@@ -241,6 +241,13 @@ def scrape_chapter(chapter_node: Node) -> None:
       NavigableString  section title (same line, immediately after span)
       NavigableString / <br>  body paragraphs
       NavigableString  HISTORY: ...  (signals end of section body)
+      NavigableString  Editor's Note / Effect of Amendment / ...  (after HISTORY)
+
+    Annlex fork: the HISTORY line is kept verbatim (whitespace-normalized) and
+    everything after it goes to ``core_metadata["editorial_notes"]``, not the
+    body. A section number that appears more than once on a page (conditional
+    versions, e.g. text effective until / on a date) keeps every version;
+    each carries ``version_index`` and ``version_count`` in ``core_metadata``.
     """
     soup = get_url_as_soup(str(chapter_node.link))
     content = soup.find(id="contentsection")
@@ -253,6 +260,7 @@ def scrape_chapter(chapter_node: Node) -> None:
     current_article_id: str = chapter_node.node_id
     article_label_pending: Optional[str] = None  # "ARTICLE N" waiting for name
     sections_emitted = 0  # zero-section guard
+    pending_sections: list[Node] = []  # emitted after the page, once versions are counted
 
     def _emit_pending_article(name_text: str) -> None:
         """Materialize a pending ARTICLE label with the given name text."""
@@ -288,14 +296,15 @@ def scrape_chapter(chapter_node: Node) -> None:
     sec_got_name = False
     sec_body_parts: list[str] = []
     sec_history = ""
+    sec_notes: list[str] = []
     sec_status: Optional[str] = None
     sec_parent_id: str = chapter_node.node_id
 
     def flush_section() -> None:
-        """Emit the accumulated section node, then reset state."""
+        """Queue the accumulated section node, then reset state."""
         nonlocal in_section, sec_number, sec_citation, sec_link
         nonlocal sec_name_parts, sec_got_name, sec_body_parts
-        nonlocal sec_history, sec_status, sec_parent_id, sections_emitted
+        nonlocal sec_history, sec_notes, sec_status, sec_parent_id, sections_emitted
 
         if not in_section or not sec_number:
             in_section = False
@@ -307,6 +316,7 @@ def scrape_chapter(chapter_node: Node) -> None:
 
         node_text: Optional[NodeText] = None
         addendum: Optional[Addendum] = None
+        core_metadata: dict = {}
 
         if not status:
             combined = " ".join(sec_body_parts)
@@ -320,6 +330,8 @@ def scrape_chapter(chapter_node: Node) -> None:
                 addendum.history = AddendumType(
                     type="history", text=_clean_text(sec_history)
                 )
+            if sec_notes:
+                core_metadata["editorial_notes"] = "\n".join(sec_notes)
 
         section_node = Node(
             id=node_id,
@@ -334,8 +346,9 @@ def scrape_chapter(chapter_node: Node) -> None:
             status=status,
             node_text=node_text,
             addendum=addendum,
+            core_metadata=core_metadata,
         )
-        insert_node(section_node, TABLE_NAME, ignore_duplicate=True, debug_mode=True)
+        pending_sections.append(section_node)
         sections_emitted += 1
 
         # Reset.
@@ -347,6 +360,7 @@ def scrape_chapter(chapter_node: Node) -> None:
         sec_got_name = False
         sec_body_parts = []
         sec_history = ""
+        sec_notes = []
         sec_status = None
         sec_parent_id = current_article_id
 
@@ -371,9 +385,12 @@ def scrape_chapter(chapter_node: Node) -> None:
                 sec_got_name = True
                 continue
 
-            # HISTORY line signals end of body.
-            if text.upper().startswith("HISTORY:"):
+            # HISTORY line signals end of body; what follows is editorial notes.
+            if not sec_history and text.upper().startswith("HISTORY:"):
                 sec_history = text
+                continue
+            if sec_history:
+                sec_notes.append(text)
                 continue
 
             sec_body_parts.append(text)
@@ -433,6 +450,7 @@ def scrape_chapter(chapter_node: Node) -> None:
             sec_name_parts = [f"SECTION {raw_number}."]
             sec_body_parts = []
             sec_history = ""
+            sec_notes = []
             continue
 
         # <div> -- could be article label or article name or chapter-level header
@@ -473,6 +491,18 @@ def scrape_chapter(chapter_node: Node) -> None:
 
     # Flush any remaining open section.
     flush_section()
+
+    # Number repeated sections (conditional versions) in page order, then emit.
+    counts: dict[str, int] = {}
+    for n in pending_sections:
+        counts[n.number] = counts.get(n.number, 0) + 1
+    seen: dict[str, int] = {}
+    for n in pending_sections:
+        if counts[n.number] > 1:
+            seen[n.number] = seen.get(n.number, 0) + 1
+            n.core_metadata["version_index"] = seen[n.number]
+            n.core_metadata["version_count"] = counts[n.number]
+        insert_node(n, TABLE_NAME, ignore_duplicate=True, debug_mode=True)
 
     # Zero-section guard: log loudly if a non-reserved chapter produced nothing.
     if sections_emitted == 0:
