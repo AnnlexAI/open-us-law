@@ -1,0 +1,18 @@
+open-us-law, Annlex fork
+
+This is a modified version of Vaquill-AI/open-us-law
+(https://github.com/Vaquill-AI/open-us-law), forked at upstream commit
+5a1ba31781f1a8010f1e2327cd316066d079d9db. The code is licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Changes made in this fork:
+1. Every request identifies itself with ANNLEX_USER_AGENT (required, no default); browser, curl and Vaquill user-agents, UA rotation and browser client-hint headers are removed.
+2. The silent R2 upload hooks are removed, along with fetches that existed only to feed them.
+3. The paid scraping-service paths (ZenRows, Scrapfly, Exa), the NJ in-page browser fetch and curl_cffi impersonation are removed; NJ court rules exit as unsupported.
+4. TLS certificate verification is back on everywhere; warning suppression is removed.
+5. Concurrency defaults are lower (HTTP pool 4, title workers 2) and the shared client waits at least ANNLEX_MIN_DELAY_SECONDS (default 1) between requests to the same host.
+6. Proxies are used only when VAQUILL_USE_PROXY=1 is set, and every .env load prints its path.
+7. This NOTICE and scripts/annlex_safety_check.sh are added.
+
+The dataset that upstream publishes (not this code) is licensed separately:
+CC BY-NC 4.0 from v2026.09 onward.
