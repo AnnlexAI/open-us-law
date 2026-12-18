@@ -71,10 +71,17 @@ UA = ANNLEX_USER_AGENT
 # ---------------------------------------------------------------------------
 
 
+_ENV_ANNOUNCED = False
+
+
 def _load_env() -> None:
+    global _ENV_ANNOUNCED
     env_path = _PROJECT_ROOT / ".env"
     if not env_path.exists():
         return
+    if not _ENV_ANNOUNCED:  # called repeatedly; say it once
+        print(f"[env] loading {env_path}", flush=True)
+        _ENV_ANNOUNCED = True
     for line in env_path.read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -123,6 +130,8 @@ def _us_proxies() -> dict | None:
     """US-rotating proxy dict for state .gov sources that geo-block.
     Returns None if US_PROXY_USERNAME / US_PROXY_PASSWORD aren't set."""
     _load_env()
+    if os.environ.get("VAQUILL_USE_PROXY") != "1":  # Annlex fork: proxy is opt-in
+        return None
     user = os.environ.get("US_PROXY_USERNAME", "")
     pwd = os.environ.get("US_PROXY_PASSWORD", "")
     if not user or not pwd:

@@ -283,7 +283,12 @@ def _proxy_for(country_code: str = "us", session_id: Optional[str] = None) -> Op
        the bandwidth, so it is reserved for sites that actually refuse datacenter
        IPs. Kept wired because the plan's quota resets monthly.
     3. secondary provider - last resort.
+
+    Annlex fork: returns None unless VAQUILL_USE_PROXY=1, so neither credentials
+    in the environment nor a proxy list file on disk turn the proxy on.
     """
+    if os.environ.get("VAQUILL_USE_PROXY") != "1":
+        return None
     return (
         _datacenter_proxies(country_code)
         or _residential_proxies(country_code)

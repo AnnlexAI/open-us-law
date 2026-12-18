@@ -94,6 +94,7 @@ def _load_env() -> None:
     env_path = _PROJECT_ROOT / ".env"
     if not env_path.exists():
         return
+    print(f"[env] loading {env_path}", flush=True)
     for line in env_path.read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -106,6 +107,8 @@ _load_env()
 
 
 def _us_proxies() -> dict | None:
+    if os.environ.get("VAQUILL_USE_PROXY") != "1":  # Annlex fork: proxy is opt-in
+        return None
     user = os.environ.get("US_PROXY_USERNAME", "")
     pwd = os.environ.get("US_PROXY_PASSWORD", "")
     if not user or not pwd:

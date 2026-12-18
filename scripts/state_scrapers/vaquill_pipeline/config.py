@@ -6,10 +6,16 @@ from dataclasses import dataclass
 from pathlib import Path
 
 try:
-    from dotenv import load_dotenv
-    load_dotenv()
+    from dotenv import find_dotenv, load_dotenv
+    _env = find_dotenv()
+    if _env:
+        print(f"[env] loading {_env}", flush=True)
+        load_dotenv(_env)
     # also try the main backend repo .env (sibling clone)
-    load_dotenv(Path(__file__).resolve().parents[2] / "vaquill-qdrant-python" / ".env")
+    _sibling_env = Path(__file__).resolve().parents[2] / "vaquill-qdrant-python" / ".env"
+    if _sibling_env.exists():
+        print(f"[env] loading {_sibling_env}", flush=True)
+        load_dotenv(_sibling_env)
 except ImportError:
     pass
 

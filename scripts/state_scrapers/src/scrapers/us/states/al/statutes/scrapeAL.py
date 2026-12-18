@@ -159,7 +159,7 @@ def _gql(query: str, variables: Optional[dict] = None, *, timeout: float = 30.0)
     proxies = None
     user = os.environ.get("US_PROXY_USERNAME")
     pwd = os.environ.get("US_PROXY_PASSWORD")
-    if user and pwd:
+    if user and pwd and os.environ.get("VAQUILL_USE_PROXY") == "1":  # Annlex fork: opt-in
         host = os.environ.get("US_PROXY_HOST", "")
         port = os.environ.get("US_PROXY_PORT", "80")
         pu = f"{user}-US-rotate"

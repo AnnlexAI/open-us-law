@@ -59,6 +59,8 @@ _UA = ANNLEX_USER_AGENT
 
 
 def _proxies() -> Optional[dict[str, str]]:
+    if os.environ.get("VAQUILL_USE_PROXY") != "1":  # Annlex fork: proxy is opt-in
+        return None
     user = os.environ.get("US_PROXY_USERNAME")
     pwd = os.environ.get("US_PROXY_PASSWORD")
     if not user or not pwd:

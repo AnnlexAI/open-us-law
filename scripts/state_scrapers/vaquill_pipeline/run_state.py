@@ -53,8 +53,11 @@ def main() -> int:
                         help="Stop after this many content nodes (0=full scrape)")
     args = parser.parse_args()
 
-    from dotenv import load_dotenv
-    load_dotenv()
+    from dotenv import find_dotenv, load_dotenv
+    _env = find_dotenv()
+    if _env:
+        print(f"[env] loading {_env}", flush=True)
+        load_dotenv(_env)
 
     from vaquill_pipeline import patch
 
