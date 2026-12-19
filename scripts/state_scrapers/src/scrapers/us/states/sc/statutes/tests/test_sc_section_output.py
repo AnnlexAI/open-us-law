@@ -192,5 +192,51 @@ class Chapters(unittest.TestCase):
                          "current through the 2026 Session of the General Assembly")
 
 
+class FollowUps(unittest.TestCase):
+    """Cases found in the 2026-12-19 full run."""
+
+    def test_repeated_header_is_one_section(self):
+        records, _, _ = chapter("t12c035.html", "12", "35")
+        r = by_number(records, "12-35-40")
+        self.assertEqual(len(r), 1)
+        self.assertEqual(r[0]["version_count"], 1)
+        self.assertEqual(r[0]["heading"], "Multistate discussions; delegates.")
+        self.assertEqual(r[0]["status"], "current_as_published")
+        self.assertTrue(r[0]["body"].startswith("For the purposes of reviewing or amending"))
+        self.assertTrue(r[0]["history"].startswith("HISTORY: 2002 Act No. 334"))
+
+    def test_range_members_from_editors_note(self):
+        records, _, _ = chapter("t50c013.html", "50", "13")
+        for number in ("50-13-100", "50-13-110", "50-13-120"):
+            r = by_number(records, number)
+            self.assertEqual(len(r), 1, number)
+            self.assertEqual(r[0]["status"], "omitted")
+            self.assertTrue(r[0]["status_text"].startswith("SECTIONS 50-13-100 to 50-13-120. Omitted by 2012"))
+        self.assertEqual(by_number(records, "50-13-90")[0]["status"], "repealed")
+        self.assertFalse([r for r in records if " to " in r["section_number"]])
+
+    def test_page_footer_is_not_a_body(self):
+        records, chap, _ = chapter("t36c006.html", "36", "6")
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["section_number"], "36-6-101 to 36-6-111")
+        self.assertEqual(records[0]["status"], "repealed")
+        self.assertEqual(records[0]["body"], "")
+        self.assertEqual(chap["status"], "repealed")
+
+    def test_reserved_chapter_in_label_and_listed_name(self):
+        records, chap, _ = chapter("t40c021R.html", "40", "21", "CHAPTER 21 - RESERVED")
+        self.assertEqual(records, [])
+        self.assertEqual(chap["status"], "reserved")
+        _, chap2, _ = chapter("t40c021R.html", "40", "21", "")
+        self.assertEqual(chap2["status"], "reserved")
+        self.assertEqual(chap2["status_text"], "CHAPTER 21 [RESERVED]")
+        self.assertEqual(sc.chapter_status("Zoning", [], [], ("CHAPTER 9 - RESERVED",))[0], "reserved")
+
+    def test_omitted(self):
+        self.assertEqual(sc.section_status("Omitted.", "")[0], "omitted")
+        self.assertEqual(sc.section_status("Omitted by 2014 Act No. 213, SECTION 1.", "")[0], "omitted")
+        self.assertEqual(sc.section_status("Deleted.", "")[0], "unknown")
+
+
 if __name__ == "__main__":
     unittest.main()
