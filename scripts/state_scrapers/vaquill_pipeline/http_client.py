@@ -76,10 +76,22 @@ _HOST_LOCK = threading.Lock()
 _HOST_NEXT: Dict[str, float] = {}
 
 
+# Request counter (Annlex fork): one count per request sent, per host, retries
+# included. Read with request_counts() at run end.
+_HOST_REQUESTS: Dict[str, int] = {}
+
+
+def request_counts() -> Dict[str, int]:
+    """Requests sent so far in this process, by host."""
+    with _HOST_LOCK:
+        return dict(_HOST_REQUESTS)
+
+
 def _wait_for_host(url: str) -> None:
-    """Sleep until this host's next free slot, and reserve the one after it."""
+    """Sleep until this host's next free slot, reserve the one after it, and count the request."""
     host = urllib.parse.urlsplit(str(url)).netloc.lower()
     with _HOST_LOCK:
+        _HOST_REQUESTS[host] = _HOST_REQUESTS.get(host, 0) + 1
         now = time.monotonic()
         slot = max(now, _HOST_NEXT.get(host, 0.0))
         _HOST_NEXT[host] = slot + _MIN_DELAY
