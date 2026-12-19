@@ -68,10 +68,12 @@ RESERVED_KEYWORDS = ["REPEALED", "RESERVED", "EXPIRED", "RENUMBERED"]
 # heading starts with it ("Repealed by 2014 Act No. 213 ...") or carries it in
 # brackets ("[Repealed]"), and only when there is no body: a section with a
 # real body is always current_as_published.
-_STATUS_WORDS = r"repealed|reserved|renumbered|recodified|transferred|expired"
+_STATUS_WORDS = r"repealed|reserved|renumbered|recodified|transferred|expired|omitted"
 _STATUS_START_RE = re.compile(rf"^[\[(]?\s*({_STATUS_WORDS})\b", re.IGNORECASE)
 _STATUS_BRACKET_RE = re.compile(rf"[\[(]\s*({_STATUS_WORDS})\b[^\])]*[\])]", re.IGNORECASE)
 _STATUS_ANY_RE = re.compile(rf"\b({_STATUS_WORDS})\b", re.IGNORECASE)
+# Title-page chapter names put the status after a dash: "CHAPTER 21 - RESERVED".
+_STATUS_TRAILING_RE = re.compile(rf"[-\u2013\u2014]\s*({_STATUS_WORDS})\s*$", re.IGNORECASE)
 _STATUS_ALIASES = {"recodified": "renumbered"}
 
 # Section header: "SECTION 1-1-10." or "SECTIONS 11-9-230 to 11-9-270. Repealed."
@@ -342,7 +344,7 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
         if _is_bold(s)
     )
 
-    out: dict = {"heading": "", "notes": [], "conversion_tables": [], "articles": [], "sections": []}
+    out: dict = {"heading": "", "label": "", "notes": [], "conversion_tables": [], "articles": [], "sections": []}
     article: Optional[dict] = None   # current article {"number", "label", "name"}
     article_pending: Optional[str] = None
     after_chapter_div = False
@@ -372,6 +374,14 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
 
     def start_section(number: str, range_end: Optional[str], header_line: str, heading: str) -> None:
         nonlocal sec, br_since_piece
+        if (sec is not None and sec["number"] == number and not range_end and not sec["range_end"]
+                and not sec["body"] and not sec["history"] and not sec["notes"]):
+            # The site sometimes repeats the header ("SECTION 12-35-40. Heading", then
+            # "Section 12-35-40." before the body): same section, the rest is body.
+            sec["got_heading"] = True
+            if heading:
+                add_body(heading)
+            return
         flush()
         sec = {
             "number": number,
@@ -406,6 +416,11 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
             if not text:
                 continue
 
+            if text == f"TITLE {title_number}".upper():
+                # Page footer ("TITLE 36" / "COMMERCIAL CODE"): chapter notes, not a body.
+                flush()
+                out["notes"].append(text)
+                continue
             hm = _HEADER_RE.match(text)
             if hm and hm.group(1).lower().startswith(plain_prefix):
                 start_section(hm.group(1), hm.group(2), text, hm.group(3) or "")
@@ -484,14 +499,14 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
                 emit_article(text)
                 continue
 
-            flush()
             hm = _HEADER_RE.match(text)
+            lm = None if hm else _LEGACY_HEADER_RE.match(text)
             if hm:
                 start_section(hm.group(1), hm.group(2), text, hm.group(3) or "")
+            elif lm:
+                start_section(lm.group(1), None, text, "")
             else:
-                lm = _LEGACY_HEADER_RE.match(text)
-                if lm:
-                    start_section(lm.group(1), None, text, "")
+                flush()
             continue
 
         # <div> -- article label, article name, or chapter header
@@ -516,6 +531,7 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
                 continue
 
             if text_upper.startswith("CHAPTER"):
+                out["label"] = text
                 after_chapter_div = True
                 continue
 
@@ -560,14 +576,21 @@ def chapter_entries(parsed: dict) -> list:
             entries.append(base)
             continue
         lines = [s["history"]] + s["extra_history"] if s["history"] else list(s["extra_history"])
-        members = []
+        # Members are named in "HISTORY: Former 11-9-230, titled ..." lines or in
+        # Editor's Note lines "Former SECTION 50-13-100 was entitled ...".
+        members: dict = {}
         for line in lines:
             fm = re.match(rf"^HISTORY:\s*Former\s+({_SEC_NUM})\b", line, re.IGNORECASE)
             if fm:
-                members.append((fm.group(1), line))
-        if members and members[0][0] == s["number"] and members[-1][0] == s["range_end"]:
-            for number, line in members:
-                entries.append({**base, "number": number, "history": line})
+                members.setdefault(fm.group(1), line)
+        for line in s["notes"]:
+            fm = re.match(rf"^Former\s+SECTION\s+({_SEC_NUM})\s+was\b", line, re.IGNORECASE)
+            if fm:
+                members.setdefault(fm.group(1), "")
+        numbers = list(members)
+        if numbers and numbers[0] == s["number"] and numbers[-1] == s["range_end"]:
+            for number in numbers:
+                entries.append({**base, "number": number, "history": members[number]})
         else:
             entries.append({**base, "number": f"{s['number']} to {s['range_end']}",
                             "history": "\n".join(lines)})
@@ -602,11 +625,18 @@ def section_status(heading: str, body: str):
     return "unknown", heading, "no_body_no_status_word"
 
 
-def chapter_status(heading: str, notes: list, entries: list):
-    """(status, status_text, status_check) for a chapter, from its heading and notes."""
+def chapter_status(heading: str, notes: list, entries: list, names: tuple = ()):
+    """(status, status_text, status_check) for a chapter, from its heading, its
+    other printed names (the page's "CHAPTER N [RESERVED]" label, the title-page
+    row) and its notes."""
     current = sum(1 for e in entries if e["status"] == "current_as_published")
-    m = _STATUS_BRACKET_RE.search(heading)
-    status_line = heading if m else ""
+    m = None
+    status_line = ""
+    for name in (heading,) + tuple(names):
+        m = _STATUS_BRACKET_RE.search(name) or _STATUS_TRAILING_RE.search(name)
+        if m:
+            status_line = name
+            break
     if not m:
         for line in notes:
             m = _STATUS_BRACKET_RE.fullmatch(line)
@@ -656,7 +686,8 @@ def chapter_record(parsed: dict, entries: list, title_number: str, chapter_numbe
                    currency: str) -> dict:
     """The chapters.jsonl record for one chapter page."""
     heading = parsed["heading"] or listed_name
-    status, status_text, status_check = chapter_status(heading, parsed["notes"], entries)
+    status, status_text, status_check = chapter_status(heading, parsed["notes"], entries,
+                                                       (parsed.get("label", ""), listed_name))
     return {
         "jurisdiction": JURISDICTION,
         "code": CODE_NAME,
