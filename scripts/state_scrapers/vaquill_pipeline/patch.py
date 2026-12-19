@@ -191,12 +191,26 @@ def install(state_code: str, output_path: Optional[Path] = None, max_content_nod
     return _sink
 
 
+def run_dir() -> Optional[Path]:
+    """Directory of the live chunk file (the run directory), or None before install()."""
+    return _sink.path.parent if _sink is not None else None
+
+
+def run_id() -> str:
+    return _run_id
+
+
+def error_count() -> int:
+    return _report.count if _report is not None else 0
+
+
 def shutdown() -> None:
     global _sink, _report, _report_ctx, _progress_fh
     if _sink is not None:
         sink_path = _sink.path
         _sink.close()
         elapsed = time.time() - _t0
+        from .http_client import request_counts
         _log.info(
             "shutdown",
             nodes_seen=_seen,
@@ -204,6 +218,7 @@ def shutdown() -> None:
             errors=(_report.count if _report else 0),
             elapsed_sec=round(elapsed, 1),
             rate_nodes_per_sec=round(_seen / max(elapsed, 0.001), 1),
+            requests_by_host=request_counts(),
             chunks_path=str(sink_path),
         )
         _sink = None
