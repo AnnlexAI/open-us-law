@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t28">
+<meta>
+  <dc:title>Title 28</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>28</docNumber>
+  <docPublicationName>Online@119-162not155</docPublicationName>
+  <property role="is-positive-law">yes</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-12-08T07:55:07</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<title id="id99f501ba-f306-11f1-a74c-c516b79f7990" identifier="/us/usc/t28">
+<num value="28">Title 28—</num>
+<heading>JUDICIARY AND JUDICIAL PROCEDURE</heading>
+<part style="-uslm-lc:I52" id="id9a3a487d-f306-11f1-a74c-c516b79f7990" identifier="/us/usc/t28/ptII">
+<num value="II">PART II—</num>
+<heading>DEPARTMENT OF JUSTICE</heading>
+<chapter style="-uslm-lc:I81" id="id9a54872e-f306-11f1-a74c-c516b79f7990" identifier="/us/usc/t28/ptII/ch37">
+<num value="37">CHAPTER 37—</num>
+<heading>UNITED STATES MARSHALS SERVICE</heading>
+<section status="renumbered" style="-uslm-lc:I80" id="id9a56d097-f306-11f1-a74c-c516b79f7990" identifier="/us/usc/t28/s575 /us/usc/t28/s576"><num value="575, 576">[§§ 575, 576.</num><heading> Renumbered §§ 568, 569]</heading></section>
+</chapter>
+</part>
+</title>
+</main>
+</uscDoc>

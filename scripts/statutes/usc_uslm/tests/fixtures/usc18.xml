@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t18">
+<meta>
+  <dc:title>Title 18</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>18</docNumber>
+  <docPublicationName>Online@119-162not155</docPublicationName>
+  <property role="is-positive-law">yes</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-09-21T09:10:27</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<title id="idd319b64c-b5bd-11f1-a405-86f9ef1fd617" identifier="/us/usc/t18">
+<num value="18">Title 18—</num>
+<heading>CRIMES AND CRIMINAL PROCEDURE</heading>
+<part style="-uslm-lc:I52" id="idd3fc276e-b5bd-11f1-a405-86f9ef1fd617" identifier="/us/usc/t18/ptII">
+<num value="II">PART II—</num>
+<heading>CRIMINAL PROCEDURE</heading>
+<chapter style="-uslm-lc:I81" id="idd4141c03-b5bd-11f1-a405-86f9ef1fd617" identifier="/us/usc/t18/ptII/ch211">
+<num value="211">CHAPTER 211—</num>
+<heading>JURISDICTION AND VENUE</heading>
+<section style="-uslm-lc:I80" id="idd4141c0d-b5bd-11f1-a405-86f9ef1fd617" identifier="/us/usc/t18/s3232"><num value="3232">§ 3232.</num><heading> District of offense—(Rule)</heading><note id="idd4141c0e-b5bd-11f1-a405-86f9ef1fd617">
+<heading style="-uslm-lc:I71" class="centered"><inline class="small-caps">See Federal Rules of Criminal Procedure</inline></heading>
+<p style="-uslm-lc:I21" class="indent0 fontsize7">Proceedings to be in district and division in which offense committed, Rule 18.</p>
+</note>
+<sourceCredit id="idd4141c0f-b5bd-11f1-a405-86f9ef1fd617">(<ref href="/us/act/1948-06-25/ch645">June 25, 1948, ch. 645</ref>, <ref href="/us/stat/62/826">62 Stat. 826</ref>.)</sourceCredit>
+</section>
+</chapter>
+</part>
+</title>
+</main>
+</uscDoc>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t26">
+<meta>
+  <dc:title>Title 26</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>26</docNumber>
+  <docPublicationName>Online@119-162not155</docPublicationName>
+  <property role="is-positive-law">no</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-12-17T11:12:16</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<title id="idadf69de5-fa34-11f1-a7d6-a3285cedbdec" identifier="/us/usc/t26">
+<num value="26">Title 26—</num>
+<heading>INTERNAL REVENUE CODE</heading>
+<subtitle style="-uslm-lc:I52" id="idae003ae7-fa34-11f1-a7d6-a3285cedbdec" identifier="/us/usc/t26/stA">
+<num value="A">Subtitle A—</num>
+<heading>Income Taxes</heading>
+<chapter style="-uslm-lc:I81" id="idae003aec-fa34-11f1-a7d6-a3285cedbdec" identifier="/us/usc/t26/stA/ch1">
+<num value="1">CHAPTER 1—</num>
+<heading>NORMAL TAXES AND SURTAXES</heading>
+<subchapter style="-uslm-lc:I81" id="idb0e84041-fa34-11f1-a7d6-a3285cedbdec" identifier="/us/usc/t26/stA/ch1/schN">
+<num value="N">Subchapter N—</num>
+<heading>Tax Based on Income From Sources Within or Without the United States</heading>
+<part style="-uslm-lc:I81" id="idb12fd0ef-fa34-11f1-a7d6-a3285cedbdec" identifier="/us/usc/t26/stA/ch1/schN/ptV">
+<num value="V">PART V—</num>
+<heading>INTERNATIONAL BOYCOTT DETERMINATIONS</heading>
+<section status="reserved" style="-uslm-lc:I80" id="idb12fd121-fa34-11f1-a7d6-a3285cedbdec" identifier="/us/usc/t26/s1000"><num value="1000">[§ 1000.</num><heading> Reserved]</heading></section>
+</part>
+</subchapter>
+</chapter>
+</subtitle>
+<subtitle style="-uslm-lc:I52" id="idb36e7558-fa34-11f1-a7d6-a3285cedbdec" identifier="/us/usc/t26/stI">
+<num value="I">Subtitle I—</num>
+<heading>Trust Fund Code</heading>
+<section style="-uslm-lc:I80" id="idb36e7559-fa34-11f1-a7d6-a3285cedbdec" identifier="/us/usc/t26/s9500"><num value="9500">§ 9500.</num><heading> Short title</heading><content>
+<p style="-uslm-lc:I11" class="indent0">This subtitle may be cited as the “Trust Fund Code of 1981”.</p>
+</content><sourceCredit id="idb36e755a-fa34-11f1-a7d6-a3285cedbdec">(Added <ref href="/us/pl/97/119/tI/s103/a">Pub. L. 97–119, title I, § 103(a)</ref>, <date date="1981-12-29">Dec. 29, 1981</date>, <ref href="/us/stat/95/1636">95 Stat. 1636</ref>.)</sourceCredit>
+</section>
+</subtitle>
+</title>
+</main>
+</uscDoc>

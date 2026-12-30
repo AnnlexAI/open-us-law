@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t42">
+<meta>
+  <dc:title>Title 42</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>42</docNumber>
+  <docPublicationName>Online@119-162not155</docPublicationName>
+  <property role="is-positive-law">no</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-11-27T09:23:31</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<title id="id4471d9ff-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42">
+<num value="42">Title 42—</num>
+<heading>THE PUBLIC HEALTH AND WELFARE</heading>
+<chapter style="-uslm-lc:I81" id="id447905ad-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch2">
+<num value="2">CHAPTER 2—</num>
+<heading>SANITATION AND QUARANTINE</heading>
+<section status="repealed" style="-uslm-lc:I80" id="id447b771d-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s114"><num value="114">§ 114.</num><heading> Repealed. <ref href="/us/act/1948-06-25/ch645/s21">June 25, 1948, ch. 645, § 21</ref>, <ref href="/us/stat/62/862">62 Stat. 862</ref>, eff. <date date="1948-09-01">Sept. 1, 1948</date></heading><notes type="uscNote" id="id447b771e-ea6e-11f1-bf7e-9a3f52dcd5af">
+<note topic="removalDescription" id="id447b771f-ea6e-11f1-bf7e-9a3f52dcd5af">
+<p style="-uslm-lc:I21" class="indent0">Section, R.S. § 4800, related to removal of prisoners during an epidemic.</p>
+</note>
+</notes>
+</section>
+</chapter>
+<chapter style="-uslm-lc:I81" id="id447dc076-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch6A">
+<num value="6A">CHAPTER 6A—</num>
+<heading>PUBLIC HEALTH SERVICE</heading>
+<subchapter style="-uslm-lc:I81" id="id44aff413-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch6A/schII">
+<num value="II">SUBCHAPTER II—</num>
+<heading>GENERAL POWERS AND DUTIES</heading>
+<part style="-uslm-lc:I81" id="id44bbdb34-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch6A/schII/ptB">
+<num value="B" class="small-caps">Part B—</num>
+<heading class="small-caps">Federal-State Cooperation</heading>
+<section status="repealed" style="-uslm-lc:I80" id="id44c7c237-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s247b–4b...247b–4d"><num value="247b–4b to 247b–4d">§§ 247b–4b to 247b–4d.</num><heading> Repealed. <ref href="/us/pl/109/416/s3/b/1">Pub. L. 109–416, § 3(b)(1)</ref>–(3), <date date="2006-12-19">Dec. 19, 2006</date>, <ref href="/us/stat/120/2829">120 Stat. 2829</ref></heading><notes type="uscNote" id="id44c7c238-ea6e-11f1-bf7e-9a3f52dcd5af">
+<note topic="removalDescription" id="id44c7c239-ea6e-11f1-bf7e-9a3f52dcd5af">
+<p style="-uslm-lc:I21" class="indent0">Section 247b–4b, <ref href="/us/pl/106/310/dA/tI/s102">Pub. L. 106–310, div. A, title I, § 102</ref>, <date date="2000-10-17">Oct. 17, 2000</date>, <ref href="/us/stat/114/1107">114 Stat. 1107</ref>, related to developmental disabilities surveillance and research programs.</p>
+</note>
+<note topic="removalDescription" id="id44c7c23a-ea6e-11f1-bf7e-9a3f52dcd5af">
+<p style="-uslm-lc:I21" class="indent0">Section 247b–4c, <ref href="/us/pl/106/310/dA/tI/s103">Pub. L. 106–310, div. A, title I, § 103</ref>, <date date="2000-10-17">Oct. 17, 2000</date>, <ref href="/us/stat/114/1108">114 Stat. 1108</ref>, related to information and education.</p>
+</note>
+<note topic="removalDescription" id="id44c7c23b-ea6e-11f1-bf7e-9a3f52dcd5af">
+<p style="-uslm-lc:I21" class="indent0">Section 247b–4d, <ref href="/us/pl/106/310/dA/tI/s104">Pub. L. 106–310, div. A, title I, § 104</ref>, <date date="2000-10-17">Oct. 17, 2000</date>, <ref href="/us/stat/114/1109">114 Stat. 1109</ref>, related to Inter-agency Autism Coordinating Committee.</p>
+</note>
+</notes>
+</section>
+</part>
+</subchapter>
+<subchapter style="-uslm-lc:I81" id="id455471e7-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch6A/schIII">
+<num value="III">SUBCHAPTER III—</num>
+<heading>NATIONAL RESEARCH INSTITUTES</heading>
+<part style="-uslm-lc:I81" id="id4569ce04-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch6A/schIII/ptC">
+<num value="C" class="small-caps">Part C—</num>
+<heading class="small-caps">Specific Provisions Respecting National Research Institutes</heading>
+<subpart style="-uslm-lc:I81" id="id45736b40-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch6A/schIII/ptC/spt5">
+<num value="5" class="small-caps">subpart 5—</num>
+<heading class="small-caps">national institute on aging</heading>
+<section style="-uslm-lc:I80" id="id45736b4d-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2"><num value="285e–2">§ 285e–2.</num><heading> Alzheimer’s Disease centers</heading><subsection style="-uslm-lc:I19" class="indent2 firstIndent-2" id="id45736b4e-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/a"><num value="a" class="bold">(a)</num><heading class="bold"> Cooperative agreements and grants for establishing and supporting</heading><paragraph style="-uslm-lc:I11" class="indent0" id="id45736b4f-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/a/1"><num value="1">(1)</num><content> The Director of the Institute may enter into cooperative agreements with and make grants to public or private nonprofit entities (including university medical centers) to pay all or part of the cost of planning, establishing, or strengthening, and providing basic operating support (including staffing) for centers for basic and clinical research (including multidisciplinary research) into, training in, and demonstration of advanced diagnostic, prevention, and treatment methods for Alzheimer’s disease.</content>
+</paragraph>
+<paragraph style="-uslm-lc:I11" class="indent0" id="id45736b50-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/a/2"><num value="2">(2)</num><content> A cooperative agreement or grant under paragraph (1) shall be entered into in accordance with policies established by the Director of NIH and after consultation with the Institute’s advisory council.</content>
+</paragraph>
+</subsection>
+<subsection style="-uslm-lc:I19" class="indent2 firstIndent-2" id="id45736b51-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/b"><num value="b" class="bold">(b)</num><heading class="bold"> Use of Federal payments under cooperative agreement or grant</heading><paragraph style="-uslm-lc:I11" class="indent0" id="id45736b52-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/b/1"><num value="1">(1)</num><chapeau> Federal payments made under a cooperative agreement or grant under subsection (a) may, with respect to Alzheimer’s disease, be used for—</chapeau><subparagraph style="-uslm-lc:I12" class="indent1" id="id45736b53-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/b/1/A"><num value="A">(A)</num><content> diagnostic examinations, patient assessments, patient care costs, and other costs necessary for conducting research;</content>
+</subparagraph>
+<subparagraph style="-uslm-lc:I12" class="indent1" id="id45736b54-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/b/1/B"><num value="B">(B)</num><content> training, including training for allied health professionals;</content>
+</subparagraph>
+<subparagraph style="-uslm-lc:I12" class="indent1" id="id45736b55-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/b/1/C"><num value="C">(C)</num><content> diagnostic and treatment clinics designed to meet the special needs of minority and rural populations and other underserved populations;</content>
+</subparagraph>
+<subparagraph style="-uslm-lc:I12" class="indent1" id="id45736b56-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/b/1/D"><num value="D">(D)</num><content> activities to educate the public; and</content>
+</subparagraph>
+<subparagraph style="-uslm-lc:I12" class="indent1" id="id45736b57-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/b/1/E"><num value="E">(E)</num><content> the dissemination of information.</content>
+</subparagraph>
+</paragraph>
+<paragraph style="-uslm-lc:I11" class="indent0" id="id45736b58-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/b/2"><num value="2">(2)</num><content> For purposes of paragraph (1), the term “training” does not include research training for which Ruth L. Kirschstein National Research Service Awards may be provided under <ref href="/us/usc/t42/s288">section 288 of this title</ref>.</content>
+</paragraph>
+</subsection>
+<subsection style="-uslm-lc:I19" class="indent2 firstIndent-2" id="id45736b59-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s285e–2/c"><num value="c" class="bold">(c)</num><heading class="bold"> Support period; additional periods</heading><content><p style="-uslm-lc:I11" class="indent0">Support of a center under subsection (a) may be for a period of not to exceed five years. Such period may be extended by the Director for additional periods of not more than five years each if the operations of such center have been reviewed by an appropriate technical and scientific peer review group established by the Director and if such group has recommended to the Director that such period should be extended.</p>
+</content>
+</subsection>
+<sourceCredit id="id45736b5a-ea6e-11f1-bf7e-9a3f52dcd5af">(<ref href="/us/act/1944-07-01/ch373">July 1, 1944, ch. 373</ref>, title IV, § 445, as added <ref href="/us/pl/99/158/s2">Pub. L. 99–158, § 2</ref>, <date date="1985-11-20">Nov. 20, 1985</date>, <ref href="/us/stat/99/855">99 Stat. 855</ref>; amended <ref href="/us/pl/101/557/tII/s201">Pub. L. 101–557, title II, § 201</ref>, <date date="1990-11-15">Nov. 15, 1990</date>, <ref href="/us/stat/104/2767">104 Stat. 2767</ref>; <ref href="/us/pl/107/206/tI/s804/c">Pub. L. 107–206, title I, § 804(c)</ref>, <date date="2002-08-02">Aug. 2, 2002</date>, <ref href="/us/stat/116/874">116 Stat. 874</ref>.)</sourceCredit>
+<notes type="uscNote" id="id45736b5b-ea6e-11f1-bf7e-9a3f52dcd5af">
+<note style="-uslm-lc:I74" role="crossHeading" topic="editorialNotes" id="id45736b5c-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered"><b>Editorial Notes</b></heading></note>
+<note style="-uslm-lc:I74" topic="amendments" id="id45736b5d-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered smallCaps">Amendments</heading><p style="-uslm-lc:I21" class="indent0">2002—Subsec. (b)(2). <ref href="/us/pl/107/206">Pub. L. 107–206</ref> substituted “Ruth L. Kirschstein National Research Service Awards” for “National Research Service Awards”.</p>
+<p style="-uslm-lc:I21" class="indent0">1990—Subsec. (a)(1). <ref href="/us/pl/101/557/s201/1">Pub. L. 101–557, § 201(1)</ref>, inserted “(including university medical centers)” after “nonprofit entities”, “(including staffing)” after “operating support”, and “(including multidisciplinary research)” after “clinical research” and substituted “Alzheimer’s disease” for “Alzheimer’s Disease”.</p>
+<p style="-uslm-lc:I21" class="indent0">Subsec. (b). <ref href="/us/pl/101/557/s201/2">Pub. L. 101–557, § 201(2)</ref>, amended subsec. (b) generally. Prior to amendment, subsec. (b) read as follows: “Federal payments made under a cooperative agreement or grant under subsection (a) of this section may be used for—</p>
+<p style="-uslm-lc:I22" class="indent1">“(1) construction (notwithstanding any limitation under <ref href="/us/usc/t42/s289e">section 289e of this title</ref>);</p>
+<p style="-uslm-lc:I22" class="indent1">“(2) staffing and other basic operating costs, including such patient care costs as are required for research;</p>
+<p style="-uslm-lc:I22" class="indent1">“(3) training, including training for allied health professionals; and</p>
+<p style="-uslm-lc:I22" class="indent1">“(4) demonstration purposes.</p>
+<p style="-uslm-lc:I33" class="indent0 firstIndent0">As used in this subsection, the term ‘construction’ does not include the acquisition of land, and the term ‘training’ does not include research training for which National Research Service Awards may be provided under <ref href="/us/usc/t42/s288">section 288 of this title</ref>.”</p>
+</note>
+<note style="-uslm-lc:I74" role="crossHeading" topic="statutoryNotes" id="id45736b5e-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered"><b>Statutory Notes and Related Subsidiaries</b></heading></note>
+<note style="-uslm-lc:I74" topic="miscellaneous" id="id45736b5f-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered smallCaps">Alzheimer’s Disease Research</heading><p><ref href="/us/pl/100/175/tIII">Pub. L. 100–175, title III</ref>, <date date="1987-11-29">Nov. 29, 1987</date>, <ref href="/us/stat/101/972">101 Stat. 972</ref>, provided that:<quotedContent origin="/us/pl/100/175/tIII">
+<section style="-uslm-lc:I580467"><num value="301">“SEC. 301.</num><heading> REQUIREMENT FOR CLINICAL TRIALS.</heading><subsection style="-uslm-lc:I21" class="indent0"><num value="a">“(a)</num><heading> <inline class="small-caps">In General</inline>.—</heading><content>The Director of the National Institute on Aging shall provide for the conduct of clinical trials on the efficacy of the use of such promising therapeutic agents as have been or may be discovered and recommended for further scientific analysis by the National Institute on Aging and the Food and Drug Administration to treat individuals with Alzheimer’s disease, to retard the progression of symptoms of Alzheimer’s disease, or to improve the functioning of individuals with such disease.</content>
+</subsection>
+<subsection style="-uslm-lc:I21" class="indent0"><num value="b">“(b)</num><heading> <inline class="small-caps">Rule of Construction</inline>.—</heading><content>Nothing in this title shall be construed to affect adversely any research being conducted as of the date of the enactment of this Act [<date date="1987-11-29">Nov. 29, 1987</date>].</content>
+</subsection>
+</section>
+<section style="-uslm-lc:I580467"><num value="302">“SEC. 302.</num><heading> AUTHORIZATION OF APPROPRIATIONS.</heading><content><p style="-uslm-lc:I21" class="indent0">“For the purpose of carrying out section 301, there is authorized to be appropriated $2,000,000 for fiscal year 1988.”</p>
+</content>
+</section>
+</quotedContent>
+</p>
+</note>
+<note style="-uslm-lc:I74" topic="miscellaneous" id="id45736b60-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered smallCaps">Alzheimer’s Disease Registry</heading><p style="-uslm-lc:I21" class="indent0"><ref href="/us/pl/99/158/s12">Section 12 of Pub. L. 99–158</ref>, which was formerly set out as a note under this section, was renumbered section 445G of the Public Health Service Act by <ref href="/us/pl/103/43/tVIII/s801/a">Pub. L. 103–43, title VIII, § 801(a)</ref>, <date date="1993-06-10">June 10, 1993</date>, <ref href="/us/stat/107/163">107 Stat. 163</ref>, and is classified to <ref href="/us/usc/t42/s285e–9">section 285e–9 of this title</ref>.</p>
+</note>
+</notes>
+</section>
+</subpart>
+</part>
+</subchapter>
+</chapter>
+<chapter style="-uslm-lc:I81" id="id469d6c89-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch7">
+<num value="7">CHAPTER 7—</num>
+<heading>SOCIAL SECURITY</heading>
+<subchapter style="-uslm-lc:I81" id="id469fdd8b-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch7/schI">
+<num value="I">SUBCHAPTER I—</num>
+<heading>GRANTS TO STATES FOR OLD-AGE ASSISTANCE</heading>
+<section status="omitted" style="-uslm-lc:I80" id="id46a24df4-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s305"><num value="305">§ 305.</num><heading> Omitted</heading><notes type="uscNote" id="id46a24df5-ea6e-11f1-bf7e-9a3f52dcd5af">
+<note style="-uslm-lc:I74" role="crossHeading" topic="editorialNotes" id="id46a24df6-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered"><b>Editorial Notes</b></heading></note>
+<note style="-uslm-lc:I76" topic="codification" id="id46a24df7-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered smallCaps">Codification</heading>
+<p style="-uslm-lc:I21" class="indent0">Section, <ref href="/us/act/1935-08-14/ch531/tI/s5">act Aug. 14, 1935, ch. 531, title I, § 5</ref>, <ref href="/us/stat/49/622">49 Stat. 622</ref>, made an appropriation for the fiscal year ending <date date="1936-06-30">June 30, 1936</date>.</p>
+</note>
+</notes>
+</section>
+</subchapter>
+</chapter>
+<chapter style="-uslm-lc:I81" id="id4a97a51b-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch20">
+<num value="20">CHAPTER 20—</num>
+<heading>ELECTIVE FRANCHISE</heading>
+<subchapter style="-uslm-lc:I81" id="id4a97a51d-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch20/schI">
+<num value="I">SUBCHAPTER I—</num>
+<heading>GENERALLY</heading>
+<section status="transferred" style="-uslm-lc:I80" id="id4a97a51e-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s1971"><num value="1971">§ 1971.</num><heading> Transferred</heading><notes type="uscNote" id="id4a97a51f-ea6e-11f1-bf7e-9a3f52dcd5af">
+<note style="-uslm-lc:I74" role="crossHeading" topic="editorialNotes" id="id4a97a520-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered"><b>Editorial Notes</b></heading></note>
+<note style="-uslm-lc:I76" topic="codification" id="id4a97a521-ea6e-11f1-bf7e-9a3f52dcd5af"><heading class="centered smallCaps">Codification</heading>
+<p style="-uslm-lc:I21" class="indent0">Section 1971 was editorially reclassified as <ref href="/us/usc/t52/s10101">section 10101 of Title 52</ref>, Voting and Elections.</p>
+</note>
+</notes>
+</section>
+</subchapter>
+</chapter>
+<chapter style="-uslm-lc:I81" id="id4a9a15b4-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch21">
+<num value="21">CHAPTER 21—</num>
+<heading>CIVIL RIGHTS</heading>
+<subchapter style="-uslm-lc:I81" id="id4aa38bab-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/ch21/schVI">
+<num value="VI">SUBCHAPTER VI—</num>
+<heading>EQUAL EMPLOYMENT OPPORTUNITIES</heading>
+<section style="-uslm-lc:I80" id="id4aad27b2-ea6e-11f1-bf7e-9a3f52dcd5af" identifier="/us/usc/t42/s2000e–11"><num value="2000e–11">§ 2000e–11.</num><heading> Veterans’ special rights or preference</heading><content>
+<p style="-uslm-lc:I11" class="indent0">Nothing contained in this subchapter shall be construed to repeal or modify any Federal, State, territorial, or local law creating special rights or preference for veterans.</p>
+</content><sourceCredit id="id4aad27b3-ea6e-11f1-bf7e-9a3f52dcd5af">(<ref href="/us/pl/88/352/tVII/s712">Pub. L. 88–352, title VII, § 712</ref>, <date date="1964-07-02">July 2, 1964</date>, <ref href="/us/stat/78/265">78 Stat. 265</ref>.)</sourceCredit>
+</section>
+</subchapter>
+</chapter>
+</title>
+</main>
+</uscDoc>

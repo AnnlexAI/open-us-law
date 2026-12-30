@@ -1,0 +1,24 @@
+# Annlex fork: one entry per source an adapter has been written for.
+# Kept apart from coverage.yml so upstream merges don't conflict.
+# verified is set by hand after a person has reviewed the run.
+
+sources:
+  - jurisdiction: us
+    code: "U.S.C."
+    publisher: "Office of the Law Revision Counsel, U.S. House of Representatives"
+    source: "https://uscode.house.gov/download.html"
+    format: "USLM 1.0 XML, one zip for all titles per release point"
+    terms_read: 2026-12-30
+    terms_result: >-
+      No terms of use that restrict copying or automated download were found. The site
+      offers bulk zips for download; its privacy policy covers visitor data only.
+      Pages read: download, about_code, faq, privacy-policy, currency.
+    robots_checked: 2026-12-30
+    robots_result: "Only 'User-agent: Slurp' is disallowed; no rule applies to this fork's user-agent."
+    currency_statement: "Sentence at the top of the download page, including any 'except' law"
+    rerun: "When the download page shows a new release point"
+    adapter: scripts/statutes/ingest_usc_uslm.py
+    adapter_status: "full run done, awaiting review"
+    contract_version: 1
+    last_run: "119-162not155-2026-12-30"
+    verified: false

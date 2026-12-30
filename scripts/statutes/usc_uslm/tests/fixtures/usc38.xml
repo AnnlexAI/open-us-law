@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t38">
+<meta>
+  <dc:title>Title 38</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>38</docNumber>
+  <docPublicationName>Online@119-162not155</docPublicationName>
+  <property role="is-positive-law">yes</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-11-27T09:23:20</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<title id="id1c5fac00-ea6e-11f1-a741-a4fd8b8d29e9" identifier="/us/usc/t38">
+<num value="38">Title 38—</num>
+<heading>VETERANS’ BENEFITS</heading>
+<part style="-uslm-lc:I52" id="id1c9d9f99-ea6e-11f1-a741-a4fd8b8d29e9" identifier="/us/usc/t38/ptII">
+<num value="II">PART II—</num>
+<heading>GENERAL BENEFITS</heading>
+<chapter style="-uslm-lc:I81" id="id1c9d9f9e-ea6e-11f1-a741-a4fd8b8d29e9" identifier="/us/usc/t38/ptII/ch11">
+<num value="11">CHAPTER 11—</num>
+<heading>COMPENSATION FOR SERVICE-CONNECTED DISABILITY OR DEATH</heading>
+<subchapter style="-uslm-lc:I81" id="id1cb0b288-ea6e-11f1-a741-a4fd8b8d29e9" identifier="/us/usc/t38/ptII/ch11/schIV">
+<num value="IV">SUBCHAPTER IV—</num>
+<heading>PEACETIME DISABILITY COMPENSATION</heading>
+<section status="vacant" style="-uslm-lc:I80" id="id1cb2fb9e-ea6e-11f1-a741-a4fd8b8d29e9" identifier="/us/usc/t38/s1136"><num value="1136">[§ 1136.</num><heading> Vacant]</heading><notes type="uscNote" id="id1cb2fb9f-ea6e-11f1-a741-a4fd8b8d29e9">
+<note style="-uslm-lc:I74" role="crossHeading" topic="editorialNotes" id="id1cb2fba0-ea6e-11f1-a741-a4fd8b8d29e9"><heading class="centered"><b>Editorial Notes</b></heading></note>
+<note style="-uslm-lc:I76" topic="codification" id="id1cb2fba1-ea6e-11f1-a741-a4fd8b8d29e9"><heading class="centered smallCaps">Codification</heading>
+<p style="-uslm-lc:I21" class="indent0">Prior to renumbering of sections 301 to 363 of this chapter as sections 1101 to 1163 by <ref href="/us/pl/102/83/s5/a">Pub. L. 102–83, § 5(a)</ref>, <date date="1991-08-06">Aug. 6, 1991</date>, <ref href="/us/stat/105/406">105 Stat. 406</ref>, section 336 of this chapter, <ref href="/us/pl/85/857">Pub. L. 85–857</ref>, <date date="1958-09-02">Sept. 2, 1958</date>, <ref href="/us/stat/72/1123">72 Stat. 1123</ref>, which set forth the conditions under which wartime rates were payable to any veteran otherwise entitled to compensation under the provisions of this subchapter, was repealed by <ref href="/us/pl/92/328/tI/s108/c">Pub. L. 92–328, title I, § 108(c)</ref>, title III, § 301(b), <date date="1972-06-30">June 30, 1972</date>, <ref href="/us/stat/86/396">86 Stat. 396</ref>, 398, effective <date date="1973-07-01">July 1, 1973</date>.</p>
+</note>
+</notes>
+</section>
+</subchapter>
+</chapter>
+</part>
+</title>
+</main>
+</uscDoc>
