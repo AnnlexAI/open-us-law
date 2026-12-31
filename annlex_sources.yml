@@ -18,7 +18,7 @@ sources:
     currency_statement: "Sentence at the top of the download page, including any 'except' law"
     rerun: "When the download page shows a new release point"
     adapter: scripts/statutes/ingest_usc_uslm.py
-    adapter_status: "full run done, awaiting review"
+    adapter_status: "full run done, ten sections compared by hand with published text"
     contract_version: 1
     last_run: "119-162not155-2026-12-30-run2"
-    verified: false
+    verified: true
