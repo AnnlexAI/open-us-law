@@ -7,7 +7,9 @@ Reads sections.jsonl, chapters.jsonl and run_summary.json and checks: required
 fields and their types, status words, unique (section, version) within a title,
 versions numbered 1..version_count, no current section with an empty body, no
 text_elsewhere section with a body or without a display_note for readers,
-text_sha256 of the body, and line and status counts equal to the summary.
+text_sha256 of the body, line and status counts equal to the summary, and no
+title listed by the source without chapters (skipped, and said so, when the
+summary has no titles_without_chapters).
 Read only. Exit code 0 when everything passes, 1 otherwise.
 """
 from __future__ import annotations
@@ -131,7 +133,13 @@ def validate(run_dir: Path) -> tuple:
             fail.add("counts equal the summary", f"{name}: summary {summary.get(name)}, files {got}")
     if summary.get("complete") is False or summary.get("errors"):
         fail.add("run is complete", f"errors: {summary.get('errors')}")
-    return fail, {"sections": lines, "chapters": chapter_lines, "by_status": dict(statuses)}
+    counts = {"sections": lines, "chapters": chapter_lines, "by_status": dict(statuses)}
+    if "titles_without_chapters" not in summary:
+        counts["skipped"] = "every title has chapters (no titles_without_chapters in run_summary.json)"
+    else:
+        for title in summary["titles_without_chapters"]:
+            fail.add("every title has chapters", f"title {title}")
+    return fail, counts
 
 
 def main() -> int:
@@ -139,7 +147,10 @@ def main() -> int:
         print(__doc__)
         return 2
     fail, counts = validate(Path(sys.argv[1]))
+    skipped = counts.pop("skipped", None)
     print(f"{sys.argv[1]}: {counts}")
+    if skipped:
+        print(f"SKIPPED {skipped}")
     for check, n in fail.count.items():
         print(f"FAIL {check}: {n}")
         for example in fail.examples[check]:

@@ -204,6 +204,12 @@ def error_count() -> int:
     return _report.count if _report is not None else 0
 
 
+def record_error(stage: str, **fields: Any) -> None:
+    """Add a row to the run's errors file; error_count() includes it."""
+    if _report is not None:
+        _report.record(stage=stage, **fields)
+
+
 def shutdown() -> None:
     global _sink, _report, _report_ctx, _progress_fh
     if _sink is not None:

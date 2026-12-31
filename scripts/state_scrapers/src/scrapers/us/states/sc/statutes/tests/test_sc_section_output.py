@@ -3,22 +3,29 @@
 Run from scripts/state_scrapers:
     python src/scrapers/us/states/sc/statutes/tests/test_sc_section_output.py
 
-Fixtures are excerpts of scstatehouse.gov chapter pages fetched 2026-12-19 (SC Code
-text may be copied per the site's disclaimer), except synthetic_transferred_stub.html,
+Fixtures are excerpts of scstatehouse.gov pages fetched 2026-12-19, Title 62's on
+2026-12-31 (SC Code text may be copied per the site's disclaimer), except synthetic_transferred_stub.html,
 which is marked synthetic in its header. No test makes a network request.
 """
+import copy
+import json
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[6]))  # scripts/state_scrapers
+sys.path.insert(1, str(HERE.parents[7]))  # scripts, for validate_run
 os.environ.setdefault("ANNLEX_USER_AGENT", "annlex-sc-tests (no network)")
 
 from bs4 import BeautifulSoup  # noqa: E402
 
 from src.scrapers.us.states.sc.statutes import scrapeSC as sc  # noqa: E402
+import validate_run  # noqa: E402
+from vaquill_pipeline import patch  # noqa: E402
 from vaquill_pipeline.node_to_payload import node_to_chunks  # noqa: E402
 from src.utils.pydanticModels import Node  # noqa: E402
 
@@ -236,6 +243,171 @@ class FollowUps(unittest.TestCase):
         self.assertEqual(sc.section_status("Omitted.", "")[0], "omitted")
         self.assertEqual(sc.section_status("Omitted by 2014 Act No. 213, SECTION 1.", "")[0], "omitted")
         self.assertEqual(sc.section_status("Deleted.", "")[0], "unknown")
+
+
+def parse_html(inner: str, title: str, chapter_number: str) -> dict:
+    content = BeautifulSoup(f'<div id="contentsection">{inner}</div>', "html.parser").div
+    parsed = sc.parse_chapter(content, title, chapter_number)
+    parsed["by_number"] = {e["number"]: e for e in sc.chapter_entries(parsed)}
+    return parsed
+
+
+def section_html(number: str, *lines: str) -> str:
+    return (f'<span style="font-weight: bold;"> SECTION {number}.</span> Heading.<br /><br />'
+            + "".join(f"{line}<br /><br />" for line in lines))
+
+
+class TitleSixtyTwo(unittest.TestCase):
+    """Title 62 calls its chapters ARTICLE 1 to ARTICLE 8 and divides them into Parts."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.records, cls.chapter, cls.entries = chapter("t62c001.html", "62", "1")
+
+    def test_title_page_gives_eight_chapters(self):
+        chapters, unreadable = sc.title_chapters(load("title62.html").find(id="contentsection"))
+        self.assertEqual([c[0] for c in chapters], ["1", "2", "3", "4", "5", "6", "7", "8"])
+        self.assertEqual(chapters[0][2], "/code/t62c001.php")
+        self.assertEqual(unreadable, [])
+
+    def test_part_heading_ends_the_section_before_it(self):
+        r = by_number(self.records, "62-1-112")[0]
+        self.assertNotIn("Part 2", r["editorial_notes"])
+        self.assertTrue(r["editorial_notes"].endswith('repealed or suspended."'))
+
+    def test_part_is_the_article(self):
+        self.assertEqual(by_number(self.records, "62-1-100")[0]["article"],
+                         "Part 1 - Short Title, Construction, General Provisions")
+        self.assertEqual(by_number(self.records, "62-1-201")[0]["article"], "Part 2 - Definitions")
+
+    def test_page_header_is_the_chapter(self):
+        self.assertEqual(self.chapter["heading"],
+                         "General Provisions, Definitions, and Probate Jurisdiction of Court")
+        self.assertEqual(self.chapter["status"], "current_as_published")
+        self.assertNotIn("Part 1", self.chapter["notes"])
+
+    def test_part_with_its_own_notes(self):
+        records, chap, _ = chapter("t62c002.html", "62", "2")
+        self.assertEqual(by_number(records, "62-2-901")[0]["editorial_notes"],
+                         "Effect of Amendment\nThe 2013 amendment rewrote the section.")
+        self.assertEqual(by_number(records, "62-2-1010")[0]["article"],
+                         "Part 10 - Uniform Fiduciary Access to Digital Assets")
+        self.assertIn("2016 Act No. 260, SECTION 1", chap["notes"])
+
+
+class PartHeadings(unittest.TestCase):
+    CHAPTER = '<div>CHAPTER 9</div><div>Secured Transactions</div>'
+
+    def test_other_titles_keep_article_and_move_heading_to_chapter_notes(self):
+        p = parse_html(self.CHAPTER + section_html("36-9-111", "Text.", "HISTORY: 2001 Act No. 67.")
+                       + "Part 2<br />Effectiveness<br />Subpart 1<br />Attachment<br />"
+                       + section_html("36-9-201", "Text.", "HISTORY: 2001 Act No. 67.")
+                       + "Part IX<br />Miscellaneous<br />"
+                       + section_html("36-9-301", "Text."), "36", "9")
+        for number in ("36-9-111", "36-9-201", "36-9-301"):
+            self.assertEqual(p["by_number"][number]["notes"], "")
+            self.assertIsNone(p["by_number"][number]["article"])
+        self.assertEqual(p["notes"], ["Part 2", "Effectiveness", "Subpart 1", "Attachment",
+                                      "Part IX", "Miscellaneous"])
+
+    def test_part_quoted_in_a_note_stays(self):
+        note = ["Editor's Note", "2013 Act No. 100, SECTION 4, provides as follows:",
+                '"SECTION 4. The following is added:', "Part 2", 'Definitions"']
+        p = parse_html(self.CHAPTER + section_html("36-9-111", "Text.", "HISTORY: 2001 Act No. 67.", *note)
+                       + section_html("36-9-112", "Text."), "36", "9")
+        self.assertEqual(p["by_number"]["36-9-111"]["notes"], "\n".join(note))
+
+    def test_part_in_a_note_or_body_without_a_heading_after_it_stays(self):
+        p = parse_html(self.CHAPTER
+                       + section_html("36-9-111", "The form reads:", "Part 2", "Definitions")
+                       + section_html("36-9-112", "Text.", "HISTORY: 2001 Act No. 67.", "Editor's Note",
+                                      "Part 2", "Definitions", "was amended in 2013.")
+                       + section_html("36-9-113", "Text."), "36", "9")
+        self.assertEqual(p["by_number"]["36-9-111"]["body"], "The form reads:\nPart 2\nDefinitions")
+        self.assertEqual(p["by_number"]["36-9-112"]["notes"],
+                         "Editor's Note\nPart 2\nDefinitions\nwas amended in 2013.")
+
+
+class MissingTitles(unittest.TestCase):
+    """Whole runs with every fetch answered from here."""
+
+    MASTER = ("<div>The Code is now current through the 2026 Session of the General Assembly.</div>"
+              '<a href="/code/title62.php">Title 62</a><a href="/code/title64.php">Title 64</a>'
+              '<a href="/code/title65.php">Title 65</a>')
+    GOOD = '<tr><td>ARTICLE 1 - GENERAL</td><td><a href="/code/t62c001.php">HTML</a></td></tr>'
+
+    def run_scraper(self, title_64_rows: str, chapters: str = ""):
+        """(summary, titles marked done, validator failures and counts, run folder's errors)."""
+        def page(name, rows):
+            return (f'<h2 class="barheader">South Carolina Code of Laws<br />{name}</h2>'
+                    f'<div id="contentsection"><table>{rows}</table></div>')
+        pages = {
+            "statmast": self.MASTER,
+            "title62": page("Title 62 - PROBATE", self.GOOD),
+            "title64": page("Title 64 - OTHER", title_64_rows),
+            "title65": page("Title 65 - [RESERVED]", ""),
+            "t62c001": (FIXTURES / "t62c001.html").read_text(encoding="utf-8"),
+            "t64c001": '<div id="contentsection"><div>CHAPTER 1</div><div>Other</div>'
+                       + section_html("64-1-10", "Text.") + "</div>",
+        }
+        fresh = {"_STATS": {**copy.deepcopy(sc._STATS), "sections": 0, "by_status": {}, "status_checks": {},
+                            "multi_version_sections": 0, "chapters": 0, "chapters_by_status": {},
+                            "chapters_zero_sections": []},
+                 "_TITLES": {"listed": set(), "expected": set(), "with_chapters": set()}, "_SINKS": {}}
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            done = run / "done.txt"
+            env = {"VAQUILL_CHUNKS_DIR": tmp, "ANNLEX_SC_CHAPTERS": chapters}
+            with mock.patch.dict(os.environ, env), mock.patch.multiple(sc, **fresh), \
+                    mock.patch.object(sc, "_titles_done_path", lambda: done), \
+                    mock.patch.object(sc, "get_url_as_soup", lambda url: BeautifulSoup(
+                        pages[url.rsplit("/", 1)[1][:-4]], "html.parser")):
+                patch.install("sc", output_path=run / "chunks.jsonl")
+                try:
+                    sc.main()
+                finally:
+                    patch.shutdown()
+            path = run / "run_summary.json"
+            summary = json.loads(path.read_text())
+            fail, _ = validate_run.validate(run)
+            old = {k: v for k, v in summary.items() if k not in ("titles_listed", "titles_without_chapters")}
+            path.write_text(json.dumps(old))
+            old_fail, old_counts = validate_run.validate(run)
+            errors = [json.loads(x) for x in (run / "state_sc_errors.jsonl").read_text().splitlines()]
+            return {"summary": summary, "done": done.read_text().split() if done.exists() else [],
+                    "fail": fail, "old_fail": old_fail, "old_counts": old_counts, "errors": errors}
+
+    def test_title_without_chapters_fails(self):
+        r = self.run_scraper("<tr><td>Nothing here</td><td>-</td></tr>")
+        self.assertEqual(r["summary"]["titles_listed"], 3)
+        self.assertEqual(r["summary"]["titles_without_chapters"], ["64"])  # 65 is marked reserved
+        self.assertEqual(r["summary"]["errors"], 1)
+        self.assertEqual(r["errors"][0]["node_id"], "us/sc/statutes/title=64")
+        self.assertEqual(r["done"], ["62"])
+        self.assertEqual(r["fail"].examples["every title has chapters"], ["title 64"])
+
+    def test_chapter_link_without_a_number_is_an_error(self):
+        good = '<tr><td>CHAPTER 1 - OTHER</td><td><a href="/code/t64c001.php">HTML</a></td></tr>'
+        bad = '<tr><td>DIVISION A</td><td><a href="/code/t64c002.php">HTML</a></td></tr>'
+        r = self.run_scraper(bad)
+        self.assertEqual(r["summary"]["titles_without_chapters"], ["64"])
+        self.assertIn("/code/t64c002.php", r["errors"][0]["exc_msg"])
+        # With a readable row beside it, that chapter is kept and the title still fails.
+        r = self.run_scraper(bad + good)
+        self.assertEqual(r["summary"]["titles_without_chapters"], [])
+        self.assertEqual((r["summary"]["chapters"], r["summary"]["errors"]), (2, 1))
+        self.assertEqual(r["done"], ["62"])
+
+    def test_limited_run_checks_only_its_titles(self):
+        r = self.run_scraper("", chapters="62-1")
+        self.assertEqual(r["summary"]["titles_without_chapters"], [])
+        self.assertEqual(r["summary"]["errors"], 0)
+        self.assertEqual(dict(r["fail"].examples), {})
+
+    def test_validator_skips_the_check_without_the_field(self):
+        r = self.run_scraper("", chapters="62-1")
+        self.assertEqual(dict(r["old_fail"].examples), {})
+        self.assertIn("titles_without_chapters", r["old_counts"]["skipped"])
 
 
 if __name__ == "__main__":

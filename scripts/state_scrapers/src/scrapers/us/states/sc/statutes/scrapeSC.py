@@ -8,6 +8,7 @@ Citation:  S.C. Code Ann. § <SECTION>  (e.g. S.C. Code Ann. § 1-1-10)
 Structure of the SC statehouse site:
   - TOC page:       statmast.php         -- links /code/titleN.php
   - Title page:     titleN.php           -- table rows with chapter name + /code/tNNcMMM.php
+                                            (Title 62 calls its chapters ARTICLE 1 to ARTICLE 8)
   - Chapter page:   tNNcMMM.php          -- flat inline HTML with:
       <div> ARTICLE N / Article name
       <span style="font-weight: bold;"> SECTION X-Y-Z.
@@ -92,6 +93,12 @@ _NOTE_HEADING_RE = re.compile(
 )
 # UCC chapters (36-2A, 36-4A) use plain "Part N" lines where others use ARTICLE divs.
 _PART_RE = re.compile(r"^Part\s+(\d+[A-Z]?)$", re.IGNORECASE)
+# Plain "Part 2" / "Subpart 1" / "Part IV" lines between sections on bold-header pages.
+_PART_LINE_RE = re.compile(r"^(?:Sub)?part\s+(?:\d+[A-Z]?|[IVXL]+)$", re.IGNORECASE)
+_TABLE_CAPTION_RE = re.compile(r"^(?:DERIVATION|DISPOSITION) TABLE$")
+# Title-page rows: the link says a row is a chapter, the label gives its number.
+_CHAPTER_LINK_RE = re.compile(r"^/code/t\d+c\d+[A-Z]*\.php$", re.IGNORECASE)
+_CHAPTER_LABEL_RE = re.compile(r"(?:CHAPTER|ARTICLE)\s+(\d[\w\-]*)", re.IGNORECASE)
 _CURRENCY_RE = re.compile(r"current through the .+? Session of the General Assembly", re.IGNORECASE)
 
 _CURRENCY = ""  # read from the master page by scrape_all_titles
@@ -106,6 +113,9 @@ _STATS: dict = {
     "chapters_zero_sections": [],
 }
 _SINKS: dict = {}
+# Title numbers: listed on the master page; expected to give chapters in this run;
+# with at least one chapter record.
+_TITLES: dict = {"listed": set(), "expected": set(), "with_chapters": set()}
 
 
 # ---------------------------------------------------------------------------
@@ -183,17 +193,22 @@ def scrape_all_titles(corpus_node: Node) -> None:
               f"{sorted(titles_done, key=lambda x: int(x) if x.isdigit() else 999)}",
               flush=True)
 
-    work: list = []
+    title_links: list = []
     for a in soup.find_all("a", href=True):
         href: str = a["href"].strip()
         # Title links look like /code/titleN.php
         m = re.match(r"^/code/title(\d+)\.php$", href)
         if not m:
             continue
-
         number = m.group(1)
+        _TITLES["listed"].add(number)
         if chapters_only and number not in wanted_titles:
             continue
+        _TITLES["expected"].add(number)
+        title_links.append((number, href))
+
+    work: list = []
+    for number, href in title_links:
         title_url = f"{BASE_URL}{href}"
 
         # One fetch per title page: the name and the chapter rows come from it.
@@ -218,9 +233,8 @@ def scrape_all_titles(corpus_node: Node) -> None:
         )
         insert_node(title_node, TABLE_NAME, ignore_duplicate=True, debug_mode=True)
 
-        if status:
-            continue
-        if number in titles_done:
+        if status or number in titles_done:
+            _TITLES["expected"].discard(number)
             continue
         work.append((title_node, title_soup))
 
@@ -231,14 +245,15 @@ def scrape_all_titles(corpus_node: Node) -> None:
                 _mark_title_done(str(tn.number))
             return (tn.number, "ok", None)
         except Exception as e:
-            return (tn.number, "fail", str(e)[:200])
+            _record_error("title", url=str(tn.link), node_id=tn.node_id, error=e)
+            return (tn.number, "failed", str(e)[:200])
 
     workers = int(os.environ.get("VAQUILL_TITLE_WORKERS", "2"))
     print(f"[scrapeSC] running {len(work)} titles with {workers} parallel workers", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for fut in as_completed(ex.submit(_do_title, tn, ts) for tn, ts in work):
             num, status_str, err = fut.result()
-            if status_str == "fail":
+            if status_str == "failed":
                 print(f"[scrapeSC] title {num}: {status_str}: {err}", flush=True)
             else:
                 print(f"[scrapeSC] title {num}: {status_str}", flush=True)
@@ -268,36 +283,47 @@ def read_currency_statement(soup: BeautifulSoup) -> str:
 # Chapter-level
 # ---------------------------------------------------------------------------
 
+def title_chapters(content: Tag) -> tuple:
+    """(chapters, unreadable) from a title page's #contentsection.
+
+    A row is a chapter when it links to a chapter page, whatever its label says.
+    ``chapters`` holds (number, listed name, href); ``unreadable`` holds the rows
+    that link to a chapter page but have no "CHAPTER N" or "ARTICLE N" label.
+    """
+    chapters: list = []
+    unreadable: list = []
+    for tr in content.find_all("tr"):
+        link = next((a for a in tr.find_all("a", href=True)
+                     if _CHAPTER_LINK_RE.match(a["href"].strip())), None)
+        if link is None:
+            continue
+        href = link["href"].strip()
+        tds = tr.find_all("td")
+        name = _clean_text(tds[0].get_text()) if tds else ""
+        m = _CHAPTER_LABEL_RE.match(name)
+        if m:
+            chapters.append((m.group(1), name, href))
+        else:
+            unreadable.append(f"{name!r} ({href})")
+    return chapters, unreadable
+
+
 def scrape_title(title_node: Node, soup: Optional[BeautifulSoup] = None,
                  chapters_only: Optional[set] = None) -> None:
-    """Iterate over a title page's chapter rows (fetching the page if not given)."""
+    """Iterate over a title page's chapter rows (fetching the page if not given).
+
+    Raises when the page gives no chapters, or, after scraping the readable ones,
+    when a row links to a chapter page but has no readable number.
+    """
     if soup is None:
         soup = get_url_as_soup(str(title_node.link))
     content = soup.find(id="contentsection")
-    if content is None:
-        return
+    chapters, unreadable = title_chapters(content) if content is not None else ([], [])
+    if chapters_only:
+        chapters = [c for c in chapters if f"{title_node.number}-{c[0]}".lower() in chapters_only]
 
-    for tr in content.find_all("tr"):
-        tds = tr.find_all("td")
-        if len(tds) < 2:
-            continue
-
-        chapter_name_raw = _clean_text(tds[0].get_text())
-        # Chapter rows start with "CHAPTER N - ..."
-        m = re.match(r"CHAPTER\s+([\w\-]+)", chapter_name_raw, re.IGNORECASE)
-        if not m:
-            continue
-
-        ch_number = m.group(1)
-        if chapters_only and f"{title_node.number}-{ch_number}".lower() not in chapters_only:
-            continue
-
-        # The HTML link is in the second td
-        html_link_tag = tds[1].find("a", href=True)
-        if not html_link_tag:
-            continue
-
-        ch_url = BASE_URL + html_link_tag["href"].strip()
+    for ch_number, chapter_name_raw, href in chapters:
+        ch_url = BASE_URL + href
         node_id = f"{title_node.node_id}/chapter={ch_number}"
         status = _check_reserved(chapter_name_raw)
 
@@ -318,6 +344,11 @@ def scrape_title(title_node: Node, soup: Optional[BeautifulSoup] = None,
         # notes and any conversion table reach chapters.jsonl.
         scrape_chapter(chapter_node)
 
+    if unreadable:
+        raise ValueError(f"chapter rows without a readable number: {'; '.join(unreadable)}")
+    if not chapters:
+        raise ValueError("no chapters found on the title page")
+
 
 # ---------------------------------------------------------------------------
 # Section-level
@@ -335,6 +366,10 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
 
     Plain-text headers only count when the number starts with this chapter's
     "<title>-<chapter>-", so a section number quoted in a note is not a header.
+
+    A plain "Part N" or "Subpart N" heading between two sections ends the first
+    one; it goes to the chapter notes. On Title 62's pages, whose own header is
+    "ARTICLE N", the Part is instead the ``article`` of the sections under it.
     Returns plain data; nothing is fetched or written.
     """
     plain_prefix = f"{title_number}-{chapter_number}-".lower()
@@ -351,6 +386,30 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
     caption: list = []               # chapter-level notes since the last section/article
     sec: Optional[dict] = None
     br_since_piece = True
+    chapter_is_article = False       # Title 62: the page header is "ARTICLE N"
+    nodes = list(content.contents)
+
+    def is_header(text: str) -> bool:
+        m = _HEADER_RE.match(text)
+        return bool(m) and m.group(1).lower().startswith(plain_prefix)
+
+    def is_part_heading(i: int) -> bool:
+        """True when nodes[i], a "Part N" line, is a heading and not quoted text: a name
+        line follows, then a section header, another Part, or the Part's own notes."""
+        if sec is not None:
+            if sec["body"] and not sec["in_notes"]:
+                return False
+            if _in_quotation(sec["notes"]):
+                return False
+        following = (_clean_text(n if isinstance(n, NavigableString) else n.get_text())
+                     for n in nodes[i + 1:] if not isinstance(n, Comment))
+        following = (t for t in following if t)
+        name, after = next(following, ""), next(following, "")
+        if (not name or is_header(name) or _PART_LINE_RE.match(name) or _NOTE_HEADING_RE.match(name)
+                or name.upper().startswith("HISTORY:")):
+            return False
+        return bool(is_header(after) or _PART_LINE_RE.match(after) or _NOTE_HEADING_RE.match(after)
+                    or _TABLE_CAPTION_RE.match(after))
 
     def emit_article(name_text: str) -> None:
         nonlocal article_pending, article
@@ -406,7 +465,7 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
             sec["body"].append(text)
         br_since_piece = False
 
-    for elem in content.contents:
+    for i, elem in enumerate(nodes):
         if isinstance(elem, Comment):
             continue
 
@@ -429,6 +488,11 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
                 flush()
                 article_pending = text
                 continue
+            if _PART_LINE_RE.match(text) and is_part_heading(i):
+                flush()
+                if chapter_is_article and _PART_RE.match(text):
+                    article_pending = text
+                    continue
 
             if sec is None:
                 # Article name delivered as a string after the ARTICLE label.
@@ -517,6 +581,15 @@ def parse_chapter(content: Tag, title_number: str, chapter_number: str) -> dict:
             if is_bold and not re.match(r"^ARTICLE\s+[\w\-]+$", text_upper):
                 if article_pending is not None and text:
                     emit_article(text)
+                continue
+
+            if (text_upper == f"ARTICLE {chapter_number}".upper() and not out["label"]
+                    and not out["articles"] and not out["sections"] and sec is None
+                    and article_pending is None):
+                # No "CHAPTER N" came first, so this is the page's own header (Title 62).
+                out["label"] = text
+                chapter_is_article = True
+                after_chapter_div = True
                 continue
 
             if re.match(r"^ARTICLE\s+[\w\-]+$", text_upper):
@@ -805,6 +878,15 @@ def _section_node(e: dict, chapter_node: Node) -> Node:
 # Record sinks and run summary (Annlex fork)
 # ---------------------------------------------------------------------------
 
+def _record_error(stage: str, **fields) -> None:
+    """Add a row to the run's errors file, which the summary's ``errors`` counts."""
+    try:
+        from vaquill_pipeline import patch
+    except Exception:
+        return
+    patch.record_error(stage, **fields)
+
+
 def _patch_attr(name: str, default):
     try:
         from vaquill_pipeline import patch
@@ -846,6 +928,7 @@ def _add_stats(records: list, chapter: dict) -> None:
             if r["version_count"] > 1 and r["version_index"] == 1:
                 _STATS["multi_version_sections"] += 1
         _STATS["chapters"] += 1
+        _TITLES["with_chapters"].add(chapter["title"])
         cs = chapter["status"]
         _STATS["chapters_by_status"][cs] = _STATS["chapters_by_status"].get(cs, 0) + 1
         if chapter["section_count"] == 0:
@@ -877,6 +960,7 @@ def _write_run_summary(started: str) -> None:
         requests_by_host = {}
     with _STATS_LOCK:
         stats = json.loads(json.dumps(_STATS))
+        without_chapters = sorted(_TITLES["expected"] - _TITLES["with_chapters"], key=int)
     summary = {
         "jurisdiction": JURISDICTION,
         "run_id": _patch_attr("run_id", ""),
@@ -884,6 +968,8 @@ def _write_run_summary(started: str) -> None:
         "finished_at": _utcnow(),
         "chapter_filter": sorted(_chapter_filter()),
         "currency_statement": _CURRENCY,
+        "titles_listed": len(_TITLES["listed"]),
+        "titles_without_chapters": without_chapters,
         **stats,
         "requests_by_host": requests_by_host,
         "requests_total": sum(requests_by_host.values()),
@@ -904,6 +990,26 @@ def _write_run_summary(started: str) -> None:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
+def _in_quotation(lines: list) -> bool:
+    """True when a quotation opened in these note lines is still open after the last one.
+
+    Quoted acts run over several lines, each opening with a quote mark and only the
+    last one closing it, so a line that starts with a mark leaves the quotation open
+    when its marks don't pair up. A note heading starts afresh.
+    """
+    is_open = False
+    for line in lines:
+        if _NOTE_HEADING_RE.match(line):
+            is_open = False
+            continue
+        odd = len(re.findall(r'["\u201c\u201d]', line)) % 2 == 1
+        if line[:1] in ('"', "\u201c"):
+            is_open = odd
+        elif odd:
+            is_open = not is_open
+    return is_open
+
 
 def _is_bold(elem: Tag) -> bool:
     """Bold detection: explicit <strong>/<b>, CSS font-weight, or a "bold" class."""
