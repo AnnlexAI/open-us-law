@@ -8,8 +8,10 @@ Reads the XML with a streaming expat pass and checks, title by title:
 2. contents: every section listed in the title's tables of contents has a record,
    alone or inside a range;
 3. text: every character of a section's text is in its record, and body text is
-   not mixed with notes (compared as character counts, whitespace ignored).
-Exit code 0 when 1 and 3 hold and 2 has no exceptions, 1 otherwise.
+   not mixed with notes (compared as character counts, whitespace ignored);
+4. text_elsewhere: exactly the sections with that status, or left "unknown" for
+   review, have no status and no text in the XML.
+Exit code 0 when 1, 3 and 4 hold and 2 has no exceptions, 1 otherwise.
 """
 from __future__ import annotations
 
@@ -39,7 +41,7 @@ def _bag(text: str) -> Counter:
 class _Scan:
     def __init__(self):
         self.stack = []          # local names
-        self.sections = []       # {"id", "body", "all"}
+        self.sections = []       # {"id", "status", "body", "all"}
         self.toc_items = []      # {"refs", "text", "role"}
         self.current = None
         self.depth = 0           # stack depth of the current section
@@ -50,7 +52,7 @@ class _Scan:
     def start(self, tag, attrs):
         name = tag.rsplit(":", 1)[-1]
         if name == "section" and not QUOTED & set(self.stack):
-            self.current = {"id": attrs.get("identifier", ""), "body": [], "all": []}
+            self.current = {"id": attrs.get("identifier", ""), "status": attrs.get("status"), "body": [], "all": []}
             self.sections.append(self.current)
             self.depth = len(self.stack) + 1
         elif name == "toc" and not QUOTED & set(self.stack):
@@ -133,7 +135,7 @@ def reconcile_title(job: tuple) -> dict:
     s = scan(zipfile.ZipFile(zip_path).read(name))
     out = {"title": title, "xml_sections": len(s.sections), "records": len(records),
            "ids_match": [x["id"] for x in s.sections] == [r["source_identifier"] for r in records],
-           "text_mismatches": [], "toc_exceptions": [], "toc_broken_links": [], "toc_no_link": []}
+           "text_mismatches": [], "no_text_mismatches": [], "no_text_for_review": [], "toc_exceptions": [], "toc_broken_links": [], "toc_no_link": []}
 
     # Characters the adapter adds: cell separators, the "Footnotes" line, image placeholders.
     allowed = set("|Footnotes[image]")
@@ -141,6 +143,11 @@ def reconcile_title(job: tuple) -> dict:
         want, got = _bag("".join(x["all"])), _bag(r["heading"] + r["body"] + r["history"] + r["editorial_notes"])
         lost, added = want - got, {c for c in got - want if c not in allowed}
         body_want, body_got = _bag("".join(x["body"])), _bag(r["body"])
+        no_text = x["status"] is None and not body_want
+        if no_text and r["status"] == "unknown":
+            out["no_text_for_review"].append(r["section_number"])
+        elif no_text != (r["status"] == "text_elsewhere"):
+            out["no_text_mismatches"].append(r["section_number"])
         moved = r["status_check"] == "status_with_content" and not r["body"]
         body_lost = {} if moved else body_want - body_got
         body_added = {c for c in body_got - body_want if c not in allowed}
@@ -204,11 +211,13 @@ def main() -> int:
     print("title  xml  records  toc_numbers  toc_exceptions  toc_no_link  not_in_toc  text_mismatches")
     for r in results:
         same = r["xml_sections"] == r["records"] == summary["titles"][r["title"]]["sections"] and r["ids_match"]
-        ok &= same and not r["toc_exceptions"] and not r["text_mismatches"]
+        ok &= same and not r["toc_exceptions"] and not r["text_mismatches"] and not r["no_text_mismatches"]
         print(f"{r['title']:>5} {r['xml_sections']:>5} {r['records']:>7} {r['toc_section_numbers']:>9} "
               f"{len(r['toc_exceptions']):>9} {len(r['toc_no_link']):>9} {len(r['not_in_toc']):>9} "
               f"{len(r['text_mismatches']):>9}{'' if same else '  COUNT MISMATCH'}")
     print(f"total xml={sum(r['xml_sections'] for r in results)} records={sum(r['records'] for r in results)}")
+    for key in ("no_text_mismatches", "no_text_for_review"):
+        print(f"{key}: {[(r['title'], n) for r in results for n in r[key]]}")
     if args.out:
         args.out.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("reconcile: " + ("OK" if ok else "EXCEPTIONS"))

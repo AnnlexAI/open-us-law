@@ -5,7 +5,8 @@
 
 Reads sections.jsonl, chapters.jsonl and run_summary.json and checks: required
 fields and their types, status words, unique (section, version) within a title,
-versions numbered 1..version_count, no current section with an empty body,
+versions numbered 1..version_count, no current section with an empty body, no
+text_elsewhere section with a body or without a display_note for readers,
 text_sha256 of the body, and line and status counts equal to the summary.
 Read only. Exit code 0 when everything passes, 1 otherwise.
 """
@@ -18,7 +19,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 STATUSES = {"current_as_published", "repealed", "reserved", "renumbered", "transferred",
-            "expired", "omitted", "unknown"}
+            "expired", "omitted", "text_elsewhere", "unknown"}
 # field -> (allowed types, may be empty)
 SECTION_FIELDS = {
     "jurisdiction": (str, False), "code": (str, False), "title": (str, False),
@@ -94,6 +95,10 @@ def validate(run_dir: Path) -> tuple:
             fail.add("status words", f"{cite}: {rec['status']}")
         if rec["status"] == "current_as_published" and not rec["body"].strip():
             fail.add("current sections have a body", cite)
+        if rec["status"] == "text_elsewhere" and rec["body"].strip():
+            fail.add("text_elsewhere sections have no body", cite)
+        if rec["status"] == "text_elsewhere" and not str(rec.get("display_note") or "").strip():
+            fail.add("text_elsewhere says where the text is", cite)
         if rec["status"] == "unknown" and not rec["status_text"].strip():
             fail.add("unknown keeps the source text", cite)
         if hashlib.sha256(rec["body"].encode("utf-8")).hexdigest() != rec["text_sha256"]:

@@ -20,8 +20,8 @@ CODE_NAME = "U.S.C."
 SITE = "https://uscode.house.gov"
 
 # USLM status attribute -> contract status. No attribute means the source prints
-# the section as live. Values not listed here (the source also uses "vacant" and
-# "unknown") become "unknown".
+# the section as live. Values not listed here (the source also uses "unknown")
+# become "unknown".
 STATUS_MAP = {
     None: "current_as_published",
     "repealed": "repealed",
@@ -29,7 +29,21 @@ STATUS_MAP = {
     "transferred": "transferred",
     "renumbered": "renumbered",
     "reserved": "reserved",
+    "vacant": "reserved",
 }
+
+# A live section with no text is "text_elsewhere" only when the source's own first
+# note says where the text is. Note heading -> what to tell a reader. Any other
+# live section with no text is "unknown", so a parsing failure can't pass as this.
+TEXT_ELSEWHERE = {
+    "See Federal Rules of Criminal Procedure":
+        "The U.S. Code does not print text for this section. "
+        "It refers readers to the Federal Rules of Criminal Procedure.",
+    "Publication of Harmonized Tariff Schedule":
+        "The U.S. Code does not print the Harmonized Tariff Schedule of the United States. "
+        "The U.S. International Trade Commission maintains and publishes the current version.",
+}
+VACANT_NOTE = "The U.S. Code lists this section number as vacant."
 
 _NOT_CODE = {"note", "notes", "quotedContent", "section"}
 _UNITS = {"title", "subtitle", "chapter", "subchapter", "part", "subpart",
@@ -217,8 +231,8 @@ def section_record(section, title: str, common: dict) -> dict:
     status = STATUS_MAP.get(source_status, "unknown")
     status_text = "" if status == "current_as_published" else printed
     check, leftover = None, ""
-    if status == "current_as_published" and not body:
-        # Live in the source, but it prints no text of its own (e.g. 18 U.S.C. 3232, 19 U.S.C. 1202).
+    no_text = status == "current_as_published" and not body
+    if no_text:
         status, status_text, check = "unknown", printed, "no_body_no_status"
     elif status != "current_as_published" and body:
         # The source marks the section itself non-current; what is left is a table or a stub.
@@ -227,6 +241,10 @@ def section_record(section, title: str, common: dict) -> dict:
     notes = _Text(notes_in_place=True)
     for n in out.notes + note_elems:
         notes.walk(n)
+    display_note = VACANT_NOTE if source_status == "vacant" else ""
+    pointer = notes.result().split("\n")[0]
+    if no_text and pointer in TEXT_ELSEWHERE:
+        status, display_note = "text_elsewhere", TEXT_ELSEWHERE[pointer]
     footnotes = out.footnotes + notes.footnotes
     editorial = "\n".join(x for x in (
         leftover, notes.result(), "\n".join(["Footnotes"] + footnotes) if footnotes else "") if x)
@@ -261,6 +279,7 @@ def section_record(section, title: str, common: dict) -> dict:
         "status_text": status_text,
         "status_check": check,
         "source_status": source_status,
+        "display_note": display_note,
         "image_count": out.images + notes.images,
         "hierarchy": hierarchy,
         "source_url": section_url(title, covers[0][0]),

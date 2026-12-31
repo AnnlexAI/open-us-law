@@ -124,16 +124,30 @@ class Status(unittest.TestCase):
     def test_reserved(self):
         self.check("26", "1000", "reserved", "reserved", "Reserved")
 
-    def test_vacant_has_no_contract_word(self):
-        self.check("38", "1136", "unknown", "vacant", "[§ 1136. Vacant]")
+    def test_vacant_is_reserved(self):
+        r = self.check("38", "1136", "reserved", "vacant", "[§ 1136. Vacant]")
+        self.assertEqual(r["display_note"], "The U.S. Code lists this section number as vacant.")
 
     def test_source_unknown_is_not_guessed_from_the_heading(self):
         self.check("10", "929a", "unknown", "unknown", "Omitted]")
 
-    def test_live_section_without_text_is_unknown(self):
-        r = self.check("18", "3232", "unknown", None, "District of offense")
+    def test_live_section_whose_text_is_elsewhere(self):
+        r = self.check("18", "3232", "text_elsewhere", None, "District of offense")
         self.assertEqual(r["status_check"], "no_body_no_status")
         self.assertIn("Rule 18", r["editorial_notes"])
+        self.assertIn("Federal Rules of Criminal Procedure", r["display_note"])
+        r = self.check("19", "1202", "text_elsewhere", None, "Harmonized Tariff Schedule")
+        self.assertIn("International Trade Commission", r["display_note"])
+        self.assertEqual(one("17", "107")["display_note"], "")
+
+    def test_live_section_without_text_or_pointer_stays_unknown(self):
+        root = parse.load((FIXTURES / "usc17.xml").read_bytes())
+        section = root.find(".//{*}section")
+        for child in list(section):
+            if parse.local(child) not in ("num", "heading", "sourceCredit", "notes"):
+                section.remove(child)
+        r = parse.parse_title(root, COMMON)["sections"][0]
+        self.assertEqual((r["status"], r["status_check"], r["display_note"]), ("unknown", "no_body_no_status", ""))
 
     def test_leftover_content_of_a_noncurrent_section_goes_to_notes(self):
         r = self.check("15", "81 to 134", "repealed", "repealed", "Repealed.")
@@ -188,12 +202,13 @@ class Run(unittest.TestCase):
             self.assertEqual(ingest.parse_run(raw, run, 2), 0)
             fail, counts = validate_run.validate(run)
             self.assertEqual(dict(fail.examples), {})
-            self.assertEqual(counts["sections"], 18)
-            for name in ("usc10.xml", "usc42.xml", "usc25.xml"):
+            self.assertEqual(counts["sections"], 19)
+            for name in ("usc10.xml", "usc18.xml", "usc19.xml", "usc25.xml", "usc42.xml"):
                 t = str(int(name[3:5]))
                 lines = [x for x in (run / "sections.jsonl").read_text().splitlines() if json.loads(x)["title"] == t]
                 r = reconcile.reconcile_title((str(run / "raw" / fetch.ZIP_NAME), name, t, lines))
                 self.assertEqual((r["xml_sections"], r["ids_match"], r["text_mismatches"]), (len(lines), True, []))
+                self.assertEqual((r["no_text_mismatches"], r["no_text_for_review"]), ([], []))
             with self.assertRaises(FileExistsError):
                 ingest.parse_run(raw, run, 1)
 
@@ -204,7 +219,7 @@ class Run(unittest.TestCase):
             summary = json.loads((run / "run_summary.json").read_text())
             self.assertFalse(summary["complete"])
             self.assertEqual(summary["errors"][0]["title"], "1")
-            self.assertEqual(summary["sections"], 18)
+            self.assertEqual(summary["sections"], 19)
             self.assertIn("run is complete", validate_run.validate(run)[0].count)
 
     def test_validator_catches_contract_breaks(self):
@@ -214,6 +229,7 @@ class Run(unittest.TestCase):
             path = run / "sections.jsonl"
             good = [json.loads(x) for x in path.read_text().splitlines()]
             live = next(i for i, r in enumerate(good) if r["status"] == "current_as_published")
+            away = next(i for i, r in enumerate(good) if r["status"] == "text_elsewhere")
 
             def broken(change):
                 recs = copy.deepcopy(good)
@@ -222,6 +238,8 @@ class Run(unittest.TestCase):
                 return set(validate_run.validate(run)[0].count)
 
             self.assertIn("current sections have a body", broken(lambda r: r[live].update(body="")))
+            self.assertIn("text_elsewhere sections have no body", broken(lambda r: r[away].update(body="text")))
+            self.assertIn("text_elsewhere says where the text is", broken(lambda r: r[away].update(display_note="")))
             self.assertIn("status words", broken(lambda r: r[live].update(status="in_force")))
             self.assertIn("required fields", broken(lambda r: r[live].pop("history")))
             self.assertIn("unique (section, version)", broken(lambda r: r.append(copy.deepcopy(r[live]))))

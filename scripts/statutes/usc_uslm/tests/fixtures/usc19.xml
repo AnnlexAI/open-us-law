@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="usctitle.css"?>
+<uscDoc xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t19" xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+<meta>
+  <dc:title>Title 19</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>19</docNumber>
+  <docPublicationName>Online@119-162not155</docPublicationName>
+  <property role="is-positive-law">no</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-11-27T09:22:56</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<title id="id0f71e39c-ea6e-11f1-baba-a3287ed37f0e" identifier="/us/usc/t19">
+<num value="19">Title 19—</num>
+<heading>CUSTOMS DUTIES</heading>
+<chapter style="-uslm-lc:I81" id="id0f8e6c91-ea6e-11f1-baba-a3287ed37f0e" identifier="/us/usc/t19/ch4">
+<num value="4">CHAPTER 4—</num>
+<heading>TARIFF ACT OF 1930</heading>
+<subtitle style="-uslm-lc:I81" id="id0f90dc93-ea6e-11f1-baba-a3287ed37f0e" identifier="/us/usc/t19/ch4/stI">
+<num value="I">SUBTITLE I—</num>
+<heading>HARMONIZED TARIFF SCHEDULE OF THE UNITED STATES</heading>
+<section style="-uslm-lc:I80" id="id0f90dc9b-ea6e-11f1-baba-a3287ed37f0e" identifier="/us/usc/t19/s1202"><num value="1202">§ 1202.</num><heading> Harmonized Tariff Schedule</heading><notes type="uscNote" id="id0f90dc9c-ea6e-11f1-baba-a3287ed37f0e">
+<note style="-uslm-lc:I74" topic="miscellaneous" id="id0f90dc9d-ea6e-11f1-baba-a3287ed37f0e"><heading class="centered smallCaps">Publication of Harmonized Tariff Schedule</heading><p style="-uslm-lc:I21" class="indent0">The Harmonized Tariff Schedule of the United States is not published in the Code. A current version of the Harmonized Tariff Schedule is maintained and published periodically by the United States International Trade Commission and is available at their website and for sale by the Superintendent of Documents, U.S. Government Publishing Office, Washington, D.C. 20402.</p>
+</note>
+<note style="-uslm-lc:I74" role="crossHeading" topic="statutoryNotes" id="id0f90dc9e-ea6e-11f1-baba-a3287ed37f0e"><heading class="centered"><b>Statutory Notes and Related Subsidiaries</b></heading></note>
+<note style="-uslm-lc:I74" topic="miscellaneous" id="id0f90dc9f-ea6e-11f1-baba-a3287ed37f0e"><heading class="centered smallCaps">Reference to Tariff Schedules To Be Treated as Reference to Harmonized Tariff Schedule</heading><p style="-uslm-lc:I21" class="indent0">Reference in any law to “Tariff Schedules of the United States”, “the Tariff Schedules”, “such Schedules”, and any other general reference to the old Schedules to be treated as reference to Harmonized Tariff Schedule, see <ref href="/us/usc/t19/s3012">section 3012 of this title</ref>.</p>
+</note>
+</notes>
+</section>
+</subtitle>
+</chapter>
+</title>
+</main>
+</uscDoc>
