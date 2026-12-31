@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t10">
+<meta>
+  <dc:title>Title 10</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>10</docNumber>
+  <docPublicationName>Online@119-162not155</docPublicationName>
+  <property role="is-positive-law">yes</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-04-17T11:10:48</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<title id="ida71184e3-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10">
+<num value="10">Title 10—</num>
+<heading>ARMED FORCES</heading>
+<subtitle style="-uslm-lc:I52" id="ida718b0e9-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA">
+<num value="A">Subtitle A—</num>
+<heading>General Military Law</heading>
+<part style="-uslm-lc:I52" id="ida71b21ee-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA/ptI">
+<num value="I">PART I—</num>
+<heading>ORGANIZATION AND GENERAL MILITARY POWERS</heading>
+<chapter style="-uslm-lc:I81" id="ida74d2eec-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA/ptI/ch3">
+<num value="3">CHAPTER 3—</num>
+<heading>GENERAL POWERS AND FUNCTIONS</heading>
+<section style="-uslm-lc:I80" id="ida75b868b-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g"><num value="130g">§ 130g.<ref class="footnoteRef" idref="fn002005">1</ref><note type="footnote" id="fn002005"><num>1</num> Another section 130g is set out after this section.</note></num><heading> Oversight of sensitive activities of the Department of Defense.</heading><subsection style="-uslm-lc:I11" class="indent0" id="ida75b868c-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/a"><num value="a">(a)</num><heading> <inline class="small-caps">Requirement</inline>.—</heading><content>The Secretary of Defense shall keep the congressional defense committees fully and currently informed of Department of Defense sensitive activities.</content>
+</subsection>
+<subsection style="-uslm-lc:I11" class="indent0" id="ida75b868d-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/b"><num value="b">(b)</num><heading> <inline class="small-caps">Notification</inline>.—</heading><content>In addition to the requirement under subsection (a), the Secretary shall submit to the congressional defense committees a written notification of any compromise or failure of a sensitive activity of the Department of Defense by not later than 48 hours after the date on which the Secretary determines that such a compromise or failure has occurred.</content>
+</subsection>
+<subsection style="-uslm-lc:I11" class="indent0" id="ida75b868e-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/c"><num value="c">(c)</num><heading> <inline class="small-caps">Procedures</inline>.—</heading><content>The Secretary, in consultation with the congressional defense committees, shall establish and submit to such committees procedures for complying with the requirements of subsections (a) and (b), including clearly established reporting thresholds and timelines for the prompt delivery of written notifications consistent with the national security of the United States and the protection of operational security. The Secretary shall promptly notify the congressional defense committees in writing of any changes to such procedures at least 14 days prior to the adoption of any such changes.</content>
+</subsection>
+<subsection style="-uslm-lc:I11" class="indent0" id="ida75b868f-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/d"><num value="d">(d)</num><heading> <inline class="small-caps">Sensitive Activities Defined</inline>.—</heading><content>In this section, the term “Department of Defense sensitive activities” means operations, actions, activities, or programs of the Department of Defense that if compromised, could have enduring adverse effects on United States foreign policy, Department of Defense activities, or military operations, or cause significant embarrassment to the United States, its allies, or the Department of Defense. Such activities are generally handled through special access, compartmented, or other sensitive control mechanisms.</content>
+</subsection>
+<sourceCredit id="ida75b8690-3a6f-11f1-a58a-d8db54b14ab5">(Added <ref href="/us/pl/119/60/dA/tXVI/s1622/a">Pub. L. 119–60, div. A, title XVI, § 1622(a)</ref>, <date date="2025-12-18">Dec. 18, 2025</date>, <ref href="/us/stat/139/1182">139 Stat. 1182</ref>.)</sourceCredit>
+<notes type="uscNote" id="ida75b8691-3a6f-11f1-a58a-d8db54b14ab5">
+<note style="-uslm-lc:I74" role="crossHeading" topic="editorialNotes" id="ida75b8692-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered"><b>Editorial Notes</b></heading></note>
+<note style="-uslm-lc:I74" topic="priorProvisions" id="ida75b8693-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered smallCaps">Prior Provisions</heading><p style="-uslm-lc:I21" class="indent0">A prior section 130g was renumbered <ref href="/us/usc/t10/s394">section 394 of this title</ref>.</p>
+</note>
+<note style="-uslm-lc:I74" role="crossHeading" topic="statutoryNotes" id="ida75b8694-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered"><b>Statutory Notes and Related Subsidiaries</b></heading></note>
+<note style="-uslm-lc:I74" topic="miscellaneous" id="ida75b8695-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered smallCaps">Application of Notifications</heading><p><ref href="/us/pl/119/60/dA/tXVI/s1622/b">Pub. L. 119–60, div. A, title XVI, § 1622(b)</ref>, <date date="2025-12-18">Dec. 18, 2025</date>, <ref href="/us/stat/139/1182">139 Stat. 1182</ref>, provided that: <quotedContent origin="/us/pl/119/60/dA/tXVI/s1622/b">
+<inline>“The Secretary of Defense shall—</inline>
+<paragraph style="-uslm-lc:I22" class="indent1"><num value="1">“(1)</num><content> not later than 180 days after the date of the enactment of this Act [<date date="2025-12-18">Dec. 18, 2025</date>], establish the procedures under subsection (c) of <ref href="/us/usc/t10/s130g">section 130g of title 10</ref>, United States Code, as added by subsection (a) of this section; and</content>
+</paragraph>
+<paragraph style="-uslm-lc:I22" class="indent1"><num value="2">“(2)</num><content> not later than 90 days after the date of such establishment, begin making notifications under subsection (b) of such section 130g.”</content>
+</paragraph>
+</quotedContent>
+</p>
+</note>
+</notes>
+</section>
+<section style="-uslm-lc:I80" id="ida75b8696-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g"><num value="130g">§ 130g.<ref class="footnoteRef" idref="fn002006">1</ref><note type="footnote" id="fn002006"><num>1</num> Another section 130g is set out preceding this section.</note></num><heading> Notification requirements for waivers issued under Department of Defense guidance related to autonomy in weapon systems</heading><subsection style="-uslm-lc:I11" class="indent0" id="ida75b8697-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/a"><num value="a">(a)</num><heading> <inline class="small-caps">In General</inline>.—</heading><content>The Secretary of Defense shall submit to the congressional defense committees written notification of any waiver under Department of Defense Directive 3000.09 (relating to autonomy in weapon systems), or any successor directive, by not later than 30 days after the date on which the waiver is issued.</content>
+</subsection>
+<subsection style="-uslm-lc:I11" class="indent0" id="ida75b8698-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/b"><num value="b">(b)</num><heading> <inline class="small-caps">Elements</inline>.—</heading><chapeau>Each notification submitted under subsection (a) shall include the following:</chapeau><paragraph style="-uslm-lc:I12" class="indent1" id="ida75b8699-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/b/1"><num value="1">(1)</num><content> The rationale for the waiver.</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="ida75b869a-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/b/2"><num value="2">(2)</num><content> A description of the autonomous weapon system or technology covered by the waiver.</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="ida75b869b-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/b/3"><num value="3">(3)</num><content> The anticipated duration of the waiver.</content>
+</paragraph>
+</subsection>
+<subsection style="-uslm-lc:I11" class="indent0" id="ida75b869c-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s130g/c"><num value="c">(c)</num><heading> <inline class="small-caps">Form</inline>.—</heading><content>A notification under subsection (a) shall be submitted in unclassified form, but may include a classified annex, as the Secretary determines necessary.</content>
+</subsection>
+<sourceCredit id="ida75b869d-3a6f-11f1-a58a-d8db54b14ab5">(Added <ref href="/us/pl/119/60/dA/tX/s1061/a">Pub. L. 119–60, div. A, title X, § 1061(a)</ref>, <date date="2025-12-18">Dec. 18, 2025</date>, <ref href="/us/stat/139/1045">139 Stat. 1045</ref>.)</sourceCredit>
+<notes type="uscNote" id="ida75b869e-3a6f-11f1-a58a-d8db54b14ab5">
+<note style="-uslm-lc:I74" role="crossHeading" topic="editorialNotes" id="ida75b869f-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered"><b>Editorial Notes</b></heading></note>
+<note style="-uslm-lc:I74" topic="priorProvisions" id="ida75b86a0-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered smallCaps">Prior Provisions</heading><p style="-uslm-lc:I21" class="indent0">A prior section 130g was renumbered <ref href="/us/usc/t10/s394">section 394 of this title</ref>.</p>
+</note>
+</notes>
+</section>
+</chapter>
+</part>
+<part style="-uslm-lc:I52" id="ida7cb86d0-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA/ptII">
+<num value="II">PART II—</num>
+<heading>PERSONNEL</heading>
+<chapter style="-uslm-lc:I81" id="ida807309e-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA/ptII/ch47">
+<num value="47">CHAPTER 47—</num>
+<heading>UNIFORM CODE OF MILITARY JUSTICE</heading>
+<subchapter style="-uslm-lc:I81" id="ida8289a9d-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA/ptII/ch47/schX">
+<num value="X">SUBCHAPTER X—</num>
+<heading>PUNITIVE ARTICLES</heading>
+<section status="unknown" style="-uslm-lc:I80" id="ida82fc670-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s929a"><num value="929a">[§ 929a.</num><heading> Art. 129a. Omitted]</heading><notes type="uscNote" id="ida82fc671-3a6f-11f1-a58a-d8db54b14ab5">
+<note style="-uslm-lc:I74" role="crossHeading" topic="editorialNotes" id="ida82fc672-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered"><b>Editorial Notes</b></heading></note>
+<note style="-uslm-lc:I76" topic="codification" id="ida82fc673-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered smallCaps">Codification</heading>
+<p style="-uslm-lc:I21" class="indent0">Section, <ref href="/us/act/1956-08-10/ch1041">act Aug. 10, 1956, ch. 1041</ref>, <ref href="/us/stat/70A/75">70A Stat. 75</ref>, § 930; renumbered § 929a, <ref href="/us/pl/114/328/dE/tLX/s5401/10">Pub. L. 114–328, div. E, title LX, § 5401(10)</ref>, <date date="2016-12-23">Dec. 23, 2016</date>, <ref href="/us/stat/130/2939">130 Stat. 2939</ref>, which related to the offense of housebreaking, was omitted in the general amendment of sections 929 and 929a of this title by <ref href="/us/pl/114/328/dE/tLX/s5442">Pub. L. 114–328, div. E, title LX, § 5442</ref>, <date date="2016-12-23">Dec. 23, 2016</date>, <ref href="/us/stat/130/2954">130 Stat. 2954</ref>. See <ref href="/us/usc/t10/s929/b">section 929(b) of this title</ref>.</p>
+</note>
+</notes>
+</section>
+</subchapter>
+</chapter>
+</part>
+<part style="-uslm-lc:I52" id="idaa00b5b6-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA/ptV">
+<num value="V">PART V—</num>
+<heading>ACQUISITION</heading>
+<subpart style="-uslm-lc:I52" id="idaa1af4fa-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA/ptV/sptC">
+<num value="C">Subpart C—</num>
+<heading>Contracting Methods and Contract Types</heading>
+<chapter style="-uslm-lc:I81" id="idaa2b970f-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/stA/ptV/sptC/ch255">
+<num value="255">CHAPTER 255—</num>
+<heading>CONTRACTING WITH OR THROUGH OTHER AGENCIES</heading>
+<section status="reserved" style="-uslm-lc:I80" id="idaa2e0716-3a6f-11f1-a58a-d8db54b14ab5" identifier="/us/usc/t10/s3651"><num value="3651">§ 3651.</num><heading> [Reserved]</heading><content>
+<p style="-uslm-lc:I11" class="indent0">[Reserved]</p>
+</content><notes type="uscNote" id="idaa2e0717-3a6f-11f1-a58a-d8db54b14ab5">
+<note style="-uslm-lc:I74" role="crossHeading" topic="editorialNotes" id="idaa2e0718-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered"><b>Editorial Notes</b></heading></note>
+<note style="-uslm-lc:I74" topic="priorProvisions" id="idaa2e0719-3a6f-11f1-a58a-d8db54b14ab5"><heading class="centered smallCaps">Prior Provisions</heading><p style="-uslm-lc:I21" class="indent0">Prior sections 3661 to 3663 were repealed by <ref href="/us/pl/90/377/s6/1">Pub. L. 90–377, § 6(1)</ref>, <date date="1968-07-05">July 5, 1968</date>, <ref href="/us/stat/82/288">82 Stat. 288</ref>.</p>
+<p style="-uslm-lc:I21" class="indent0">Section 3661, <ref href="/us/act/1956-08-10/ch1041">act Aug. 10, 1956, ch. 1041</ref>, <ref href="/us/stat/70A/208">70A Stat. 208</ref>, provided for organization and administration of United States Disciplinary Barracks.</p>
+<p style="-uslm-lc:I21" class="indent0">Section 3662, <ref href="/us/act/1956-08-10/ch1041">act Aug. 10, 1956, ch. 1041</ref>, <ref href="/us/stat/70A/209">70A Stat. 209</ref>, provided for military training, organization, and equipping of prisoners who have been sent to United States Disciplinary Barracks.</p>
+<p style="-uslm-lc:I21" class="indent0">Section 3663, <ref href="/us/act/1956-08-10/ch1041">act Aug. 10, 1956, ch. 1041</ref>, <ref href="/us/stat/70A/209">70A Stat. 209</ref>, authorized Secretary of the Army to parole or remit sentence and restore to duty offenders who are confined in United States Disciplinary Barracks.</p>
+</note>
+</notes>
+</section>
+</chapter>
+</subpart>
+</part>
+</subtitle>
+</title>
+</main>
+</uscDoc>
